@@ -1,0 +1,7 @@
+Ref,Qty,Value,MPN,Manufacturer,LCSC,Footprint,Side,Requirement
+U1,1,THVD1451DR,THVD1451DR,Texas Instruments,C2671319,SOIC-8 D 3.9 x 4.9 mm,Bottom,Full-duplex RS-485 transceiver
+R1,1,120 ohm,0603WAF1200T5E,UNI-ROYAL,C22787,0603,Bottom,1% 0.1 W receiver termination
+C1,1,100 nF,CC0603KRX7R9BB104,Yageo,C14663,0603,Bottom,X7R 50 V +/-10% high-frequency bypass
+C2,1,10 uF,CL10A106KP8NNNC,Samsung,C19702,0603,Bottom,X5R 10 V +/-10% nominal local bulk
+J1,1,1x4 2.54 mm,B-2100S04P-A110,Ckmtw,C124378,1x4 PTH square pin,Top,1.00 mm finished drill
+J2,1,1x5 2.54 mm,B-2100S05P-A110,Ckmtw,C124379,1x5 PTH square pin,Top,1.00 mm finished drill

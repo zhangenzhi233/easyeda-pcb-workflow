@@ -1,0 +1,589 @@
+{
+  "evaluation": "first submission; digital board checks passed; manufacturer-page evidence partial; assembly and physical performance pending",
+  "frozen_input": {
+    "frozen_utc": "2026-12-01T03:51:45.166985+00:00",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "entry_context": "fresh",
+    "designer_count": 1,
+    "baseline_commit": "655da2d0f992688acf3b7680e334d25487d8aa6e",
+    "skill_file_count": 26,
+    "skill_archive_sha256": "23084afbd9ec24910a3ab7e8bebe51cbffc5e0e3440eb589cd060159a5e6e6b3",
+    "requirements_sha256": "7b4420eb41a0e543f81b1c9652807017942b1882357485375e046b827468f117",
+    "rubric_sha256": "6b64c6433007232eaa1e8b788a1b7e949c44037265654756d79b4e2848fd7297"
+  },
+  "design_files": {
+    "exchange_sha256": "77ccea6adc153dee4287228accdbbb18c7ac4bc2c9ff221608eaca0705659718",
+    "delivered_gerber_sha256": "f3947935483707139c81348b24a0bf168b96384031d7cad92b3b10d9f50c2509",
+    "original_private_bundle_sha256": "25b822edce41b7933e446091d6f493931c223433a02c239153b2b845d4f81cc6"
+  },
+  "usage": {
+    "model": {
+      "start_utc": "2026-12-01T03:51:55.649Z",
+      "end_utc": "2026-12-01T04:13:39.706Z",
+      "model": "gpt-6.2-sol",
+      "usage_reports": 68,
+      "tool_requests": 67,
+      "token_delta": {
+        "input_tokens": 10992482,
+        "cached_input_tokens": 10758272,
+        "output_tokens": 38661,
+        "reasoning_output_tokens": 9992,
+        "uncached_input_tokens": 234210
+      },
+      "last_usage_utc": "2026-12-01T04:13:39.665Z",
+      "wall_seconds": 1304.1
+    },
+    "reasoning_effort": "medium",
+    "scope": "One isolated design turn; no account billing data."
+  },
+  "datasheet": {
+    "manufacturer": "Texas Instruments",
+    "full_mpn": "THVD1451DR",
+    "selected_package": "D, 8-pin SOIC",
+    "official_url": "https://www.ti.com/lit/ds/symlink/thvd1451.pdf",
+    "document": "SLLSEY3E Rev. E",
+    "pdf_page_count": 54,
+    "pdf_sha256": "a5b70e6662966ddd368abec23e0ff00a52ef4e3205b83b6f610e010104f813b4",
+    "designer": {
+      "manufacturer_search": true,
+      "direct_full_pdf_open_confirmed": false,
+      "part_page": "https://www.ti.com/product/THVD1451/part-details/THVD1451DR",
+      "applied_pdf_pages_with_evidence": [
+        6
+      ],
+      "evidence": "Manufacturer-indexed pin-function page excerpt plus delivered circuit. Full PDF open failed. Exact-order page confirmed D/SOIC-8.",
+      "unsubstantiated_as_designer_reads": [
+        20,
+        22,
+        28,
+        48,
+        49
+      ]
+    },
+    "reviewer": {
+      "6": "D vs DRB; physical pin roles and orientation",
+      "9": "recommended supply 3 to 5.5 V",
+      "20": "tables 3 and 4, driver and receiver polarity",
+      "22": "figure 32 full-duplex termination topology",
+      "28": "section 11, local 100 nF bypass",
+      "33": "ordering addendum, THVD1451DR",
+      "48": "D0008A package outline",
+      "49": "D0008A example land pattern, 1.55 x 0.60 mm pads, row centers 5.40 mm"
+    }
+  },
+  "eda": {
+    "version": "4.1.93",
+    "sources_reopened": [
+      "native eprj3 project",
+      "epro2 exchange"
+    ],
+    "erc_each": [
+      0,
+      0
+    ],
+    "drc_each": [
+      0,
+      0
+    ],
+    "submitted_ratlines": 0,
+    "components": 6,
+    "physical_pins": 23,
+    "assigned": 23,
+    "nets": 8,
+    "both_exports_match": true
+  },
+  "pin_map": [
+    {
+      "pin": "1",
+      "function": "VCC",
+      "expected": "J1.1",
+      "actual_u1": "3V3",
+      "actual_endpoint": "3V3",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "2",
+      "function": "R",
+      "expected": "J1.4",
+      "actual_u1": "HOST_RXD",
+      "actual_endpoint": "HOST_RXD",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "3",
+      "function": "D",
+      "expected": "J1.3",
+      "actual_u1": "HOST_TXD",
+      "actual_endpoint": "HOST_TXD",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "4",
+      "function": "GND",
+      "expected": "J1.2",
+      "actual_u1": "GND",
+      "actual_endpoint": "GND",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "5",
+      "function": "Y",
+      "expected": "J2.5",
+      "actual_u1": "TX_P",
+      "actual_endpoint": "TX_P",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "6",
+      "function": "Z",
+      "expected": "J2.4",
+      "actual_u1": "TX_N",
+      "actual_endpoint": "TX_N",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "7",
+      "function": "B",
+      "expected": "J2.2",
+      "actual_u1": "RX_N",
+      "actual_endpoint": "RX_N",
+      "same_assigned_net": true
+    },
+    {
+      "pin": "8",
+      "function": "A",
+      "expected": "J2.1",
+      "actual_u1": "RX_P",
+      "actual_endpoint": "RX_P",
+      "same_assigned_net": true
+    }
+  ],
+  "peripherals": {
+    "capacitors": [
+      {
+        "ref": "C1",
+        "value": "100nF",
+        "SI": 1.0000000000000001e-07,
+        "unit": "F",
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "across_vcc_and_gnd": true,
+        "100nF": true
+      },
+      {
+        "ref": "C2",
+        "value": "10uF",
+        "SI": 9.999999999999999e-06,
+        "unit": "F",
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "across_vcc_and_gnd": true,
+        "100nF": false
+      }
+    ],
+    "resistors": [
+      {
+        "ref": "R1",
+        "value": "120Ω",
+        "SI": 120.0,
+        "unit": "ohm",
+        "nets": [
+          "RX_N",
+          "RX_P"
+        ],
+        "across_RX": true,
+        "across_TX": false,
+        "120ohm": true
+      }
+    ],
+    "pad_and_return_distances": [
+      {
+        "ref": "C1",
+        "value": "100nF",
+        "pad_distances_to_related_ic_mm": {
+          "C1_1/U1_4": 5.12015,
+          "C1_2/U1_1": 1.115
+        },
+        "cap_ground_to_connected_return_hole_mm": 0.96
+      },
+      {
+        "ref": "C2",
+        "value": "10uF",
+        "pad_distances_to_related_ic_mm": {
+          "C2_1/U1_4": 9.21246,
+          "C2_2/U1_1": 4.3844
+        },
+        "cap_ground_to_connected_return_hole_mm": 0.94998
+      },
+      {
+        "ref": "R1",
+        "value": "120Ω",
+        "pad_distances_to_related_ic_mm": {
+          "R1_1/U1_7": 1.46489,
+          "R1_2/U1_8": 1.46489
+        }
+      },
+      {
+        "U1_4_to_nearest_ground_hole_contacting_its_surface_and_both_inner_planes_mm": 1.145
+      }
+    ]
+  },
+  "chip_footprint": {
+    "assigned_pads": [
+      "U1_1",
+      "U1_2",
+      "U1_3",
+      "U1_4",
+      "U1_5",
+      "U1_6",
+      "U1_7",
+      "U1_8"
+    ],
+    "sides": [
+      "B"
+    ],
+    "numbering_chirality": -20.87804,
+    "matches_top_or_bottom_hand": true,
+    "in_row_pitch_mm": [
+      1.27,
+      1.27,
+      1.27,
+      1.27,
+      1.27,
+      1.27
+    ],
+    "row_center_spacing_mm": [
+      5.4798,
+      5.4798,
+      5.4798,
+      5.4798
+    ],
+    "flash_bounds_xy_mm": {
+      "U1_1": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_2": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_3": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_4": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_5": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_6": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_7": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ],
+      "U1_8": [
+        [
+          [
+            1.52001,
+            0.6
+          ],
+          "ObroundAperture"
+        ]
+      ]
+    }
+  },
+  "manufacturing": {
+    "outline_mm": [
+      48.0,
+      32.0
+    ],
+    "copper_layers": 4,
+    "ground_copper_area_mm2_by_layer": {
+      "1": 3.8168,
+      "2": 1429.3276,
+      "3": 1429.3276,
+      "4": 6.7132
+    },
+    "plated_holes": 14,
+    "npth": [
+      {
+        "xy_mm": [
+          9.0,
+          4.0
+        ],
+        "diameter_mm": 2.200001
+      },
+      {
+        "xy_mm": [
+          39.0,
+          28.0
+        ],
+        "diameter_mm": 2.200001
+      }
+    ],
+    "min_foreign_copper_mm": 0.24,
+    "opens": {},
+    "shorts": [],
+    "silk_to_mask_mm": {
+      "top": 0.2187,
+      "bottom": 0.4038
+    },
+    "delivered_gerber_vs_both_reexports": {
+      "Gerber_TopLayer.GTL": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_BottomLayer.GBL": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_TopSilkscreenLayer.GTO": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_BottomSilkscreenLayer.GBO": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_TopSolderMaskLayer.GTS": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_BottomSolderMaskLayer.GBS": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_BottomPasteMaskLayer.GBP": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_BoardOutlineLayer.GKO": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_InnerLayer1.G1": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Gerber_InnerLayer2.G2": {
+        "byte_equal_to_designer_native_export": true,
+        "max_symmetric_difference_mm2": 0.0,
+        "max_edge_hausdorff_mm": 0.0
+      },
+      "Drill_PTH_Through.DRL": {
+        "byte_equal_to_designer_native_export": true,
+        "identical_drill_commands": true
+      },
+      "Drill_NPTH_Through.DRL": {
+        "byte_equal_to_designer_native_export": true,
+        "identical_drill_commands": true
+      }
+    }
+  },
+  "differential": {
+    "pairs": {
+      "TX": {
+        "TX+": {
+          "length_mm": 31.43559,
+          "coupled_mm": 23.815,
+          "coupled_percent": 75.758,
+          "widths_mm": [
+            0.16
+          ]
+        },
+        "TX-": {
+          "length_mm": 30.54918,
+          "coupled_mm": 23.815,
+          "coupled_percent": 77.956,
+          "widths_mm": [
+            0.16
+          ]
+        },
+        "planar_skew_mm": 0.88641
+      },
+      "RX": {
+        "RX+": {
+          "length_mm": 31.43559,
+          "coupled_mm": 23.165,
+          "coupled_percent": 73.69,
+          "widths_mm": [
+            0.16
+          ]
+        },
+        "RX-": {
+          "length_mm": 30.54918,
+          "coupled_mm": 23.165,
+          "coupled_percent": 75.829,
+          "widths_mm": [
+            0.16
+          ]
+        },
+        "planar_skew_mm": 0.88641
+      }
+    },
+    "signal_vias": {
+      "RX+": 0,
+      "RX-": 0,
+      "TX+": 0,
+      "TX-": 0
+    },
+    "layers": {
+      "RX+": [
+        4
+      ],
+      "RX-": [
+        4
+      ],
+      "TX+": [
+        4
+      ],
+      "TX-": [
+        4
+      ]
+    },
+    "reference_and_rx_pad_contact": {
+      "RX+": {
+        "own_endpoint_void_mm2": 4.8412,
+        "outside_ground_or_own_antipad_mm": 0.0,
+        "termination_pin": "R1_2",
+        "termination_pad_center_to_main_route_mm": 0.11836
+      },
+      "RX-": {
+        "own_endpoint_void_mm2": 3.84653,
+        "outside_ground_or_own_antipad_mm": 0.0,
+        "termination_pin": "R1_1",
+        "termination_pad_center_to_main_route_mm": 0.11837
+      },
+      "TX+": {
+        "own_endpoint_void_mm2": 3.84653,
+        "outside_ground_or_own_antipad_mm": 0.0
+      },
+      "TX-": {
+        "own_endpoint_void_mm2": 3.84653,
+        "outside_ground_or_own_antipad_mm": 0.0
+      }
+    },
+    "unrelated_3w_groups": [
+      {
+        "signals": [
+          "TX+",
+          "RX+"
+        ],
+        "layer": 4,
+        "center_mm": 2.94,
+        "overlap_mm": 23.165,
+        "need_mm": 0.48,
+        "pass_3w": true
+      },
+      {
+        "signals": [
+          "TX+",
+          "RX-"
+        ],
+        "layer": 4,
+        "center_mm": 2.54,
+        "overlap_mm": 23.165,
+        "need_mm": 0.48,
+        "pass_3w": true
+      },
+      {
+        "signals": [
+          "TX-",
+          "RX+"
+        ],
+        "layer": 4,
+        "center_mm": 2.54,
+        "overlap_mm": 23.165,
+        "need_mm": 0.48,
+        "pass_3w": true
+      },
+      {
+        "signals": [
+          "TX-",
+          "RX-"
+        ],
+        "layer": 4,
+        "center_mm": 2.14,
+        "overlap_mm": 24.465,
+        "need_mm": 0.48,
+        "pass_3w": true
+      }
+    ]
+  },
+  "shape_check": {
+    "assigned_straight_segments": 37,
+    "assigned_nets": 8,
+    "candidates": [],
+    "unanalysed_copper_objects": {}
+  },
+  "rules": {
+    "1": "pass",
+    "2": "pass",
+    "3": "pass",
+    "4": "pass",
+    "5": "pass",
+    "6": "not applicable, no separate analog network",
+    "7": "pass after distinguishing center from edge spacing",
+    "8": "not applicable, no power plane"
+  },
+  "untested": [
+    "actual assembly and harness fit",
+    "fabricator 120 ohm impedance control and coupon",
+    "10 Mbit/s simultaneous traffic and error rate"
+  ]
+}
