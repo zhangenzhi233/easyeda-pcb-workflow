@@ -275,7 +275,11 @@ def main():
     modes.add_argument("--inventory-net", action="append", metavar="NET", help=(
         "Report every named net's native straight tracks and vias per layer (repeatable). "
         "This mode inventories geometry; it does not check connectivity or reference planes."))
+    cli.add_argument("--fail-on-findings", action="store_true",
+                     help="Exit 1 if the geometry scan lists candidates, or 2 if it could not inspect the board")
     args = cli.parse_args()
+    if args.fail_on_findings and args.inventory_net:
+        cli.error("--fail-on-findings applies to the geometry scan")
     try:
         if args.short_mm is not None and (not math.isfinite(args.short_mm) or args.short_mm <= 0):
             raise ValueError("--short-mm must be a positive finite distance")
@@ -295,7 +299,11 @@ def main():
     except (ImportError, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, zipfile.BadZipFile) as exc:
         report = dict(status="review", error=str(exc))
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if report["status"] == "inspected" else 2
+    if report["status"] != "inspected":
+        return 2
+    if args.fail_on_findings and report["candidates"]:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

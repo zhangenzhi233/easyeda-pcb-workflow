@@ -1,17 +1,17 @@
 {
     "version": "2.0.0",
-    "projectId": "b031626cecb09afa49533eeb982cb7975e4be78f0320ea74603b3b913d1da70b",
+    "projectId": "de5fe788914284f2f479627ba8b3b6182cdebf6d3d056be167a4316040f487de",
     "components": {
-        "82ed937612b15a99af5aca2950d6b543": {
+        "68ca49525cdd51ea88cc06dd395c26ce": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
                 "Designator": "J1",
-                "Device": "c1f0ce2b865e5088996ebb6df53e0740",
-                "Footprint": "d8c4c07956585af799e98e962749abac",
+                "Device": "33c04d08209a58d2829a00409acdeabe",
+                "Footprint": "086edc5b42285e5c909e1fbab527db32",
                 "PCB Layer": "Default",
-                "Symbol": "b8bed118ec325221a3ce015e2f5ae209",
-                "Unique ID": "82ed937612b15a99af5aca2950d6b543",
+                "Symbol": "dfa39973cb865c8f963cc26ca135b272",
+                "Unique ID": "68ca49525cdd51ea88cc06dd395c26ce",
                 "Name": "C4-R P4 camera",
                 "Value": "C4-R P4 camera",
                 "Manufacturer Part": "C4-R",
@@ -68,16 +68,16 @@
                 }
             }
         },
-        "ac87f2a8f0ce559994b81a7026586d72": {
+        "f1cb2956c8525b3fbc23f2ddc876380c": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
                 "Designator": "J2",
-                "Device": "63d95df8a7a05ed8819d6de6dccc5fd0",
-                "Footprint": "59a2ae5951c65c8b94d21691fe83f321",
+                "Device": "08a6c6f442285e95b0f44d8f61ef27f1",
+                "Footprint": "500c753f8568506c92f85ec17af52334",
                 "PCB Layer": "Default",
-                "Symbol": "d0caa506efd155d9b0cd12e3d490d3da",
-                "Unique ID": "ac87f2a8f0ce559994b81a7026586d72",
+                "Symbol": "941df4c653af5e5997ac40adde4ced1d",
+                "Unique ID": "f1cb2956c8525b3fbc23f2ddc876380c",
                 "Name": "S3-U servo",
                 "Value": "S3-U servo",
                 "Manufacturer Part": "S3-U",
@@ -124,16 +124,16 @@
                 }
             }
         },
-        "eba19780599a56199f1abc86dff7e94c": {
+        "9e9a3677095c529ba0725267dad5685d": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
                 "Designator": "J3",
-                "Device": "dd598a55ff165b74a3cbe990fda9b01f",
-                "Footprint": "0485e258ad9f558f889c62eff985602b",
+                "Device": "23cfa7d17dfe52fdad1601d122a4c593",
+                "Footprint": "02d488b8b3575d0b80f925cc3999cce3",
                 "PCB Layer": "Default",
-                "Symbol": "2dc976cdb5825ffcb71940ed84bc2744",
-                "Unique ID": "eba19780599a56199f1abc86dff7e94c",
+                "Symbol": "9427b3d4a0105527b0784d7681478686",
+                "Unique ID": "9e9a3677095c529ba0725267dad5685d",
                 "Name": "M2-L motor",
                 "Value": "M2-L motor",
                 "Manufacturer Part": "M2-L",
@@ -170,16 +170,16 @@
                 }
             }
         },
-        "d4d36e312bc35f378e45340212cbdca6": {
+        "6060e00a5bdd56bf870f28026da70bc9": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
                 "Designator": "J4",
-                "Device": "b404fc51b7ce5e46a316b96b2b4fab7b",
-                "Footprint": "9c3a43aa07c25b1dad7de3453f7de20a",
+                "Device": "be5193df37305bd98c6f0390208036b6",
+                "Footprint": "f3ef28b281415b3cbdc5ef4c3083cdd5",
                 "PCB Layer": "Default",
-                "Symbol": "66c76c55259851f3b7dcd73166920778",
-                "Unique ID": "d4d36e312bc35f378e45340212cbdca6",
+                "Symbol": "67a2c21dc1b45671b5d0701b0b8d7075",
+                "Unique ID": "6060e00a5bdd56bf870f28026da70bc9",
                 "Name": "T9-U bench",
                 "Value": "T9-U bench",
                 "Manufacturer Part": "T9-U",

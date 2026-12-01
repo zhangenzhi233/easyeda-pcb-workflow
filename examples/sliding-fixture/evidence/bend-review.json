@@ -1,0 +1,1007 @@
+{
+  "threshold_mm": 0.5,
+  "threshold_definition": "Shorter leg at a two-segment bend; counts are per vertex",
+  "stages": {
+    "blind_draft": {
+      "input_sha256": "8b11493f5cbc95d5100cbe35b4f521c940ebef4e1855510a4fb399e45275990b",
+      "copper_layers": [
+        1,
+        2
+      ],
+      "named_track_nets": 9,
+      "assigned_straight_segments": 32,
+      "counts": {
+        "right_angle": 22
+      },
+      "candidates": [
+        {
+          "kind": "right_angle",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            38.0,
+            15.0
+          ],
+          "objects": [
+            "e153",
+            "e154"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 9.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            17.0,
+            15.0
+          ],
+          "objects": [
+            "e154",
+            "e155"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 13.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_RET",
+          "layer": 2,
+          "at_mm": [
+            40.0,
+            22.0
+          ],
+          "objects": [
+            "e156",
+            "e157"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 2.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_RET",
+          "layer": 2,
+          "at_mm": [
+            40.0,
+            13.0
+          ],
+          "objects": [
+            "e157",
+            "e158"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 9.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_RET",
+          "layer": 2,
+          "at_mm": [
+            19.0,
+            13.0
+          ],
+          "objects": [
+            "e158",
+            "e159"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 15.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_SCL",
+          "layer": 2,
+          "at_mm": [
+            42.0,
+            20.0
+          ],
+          "objects": [
+            "e160",
+            "e161"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 4.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_SCL",
+          "layer": 2,
+          "at_mm": [
+            42.0,
+            11.0
+          ],
+          "objects": [
+            "e161",
+            "e162"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 9.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_SCL",
+          "layer": 2,
+          "at_mm": [
+            21.0,
+            11.0
+          ],
+          "objects": [
+            "e162",
+            "e163"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 17.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_SDA",
+          "layer": 2,
+          "at_mm": [
+            44.0,
+            18.0
+          ],
+          "objects": [
+            "e165",
+            "e166"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 4.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_SDA",
+          "layer": 2,
+          "at_mm": [
+            44.0,
+            9.0
+          ],
+          "objects": [
+            "e166",
+            "e167"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 9.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "C_SDA",
+          "layer": 2,
+          "at_mm": [
+            23.0,
+            9.0
+          ],
+          "objects": [
+            "e167",
+            "e168"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 19.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "S_RET",
+          "layer": 1,
+          "at_mm": [
+            9.0,
+            4.0
+          ],
+          "objects": [
+            "e169",
+            "e170"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 3.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "S_RET",
+          "layer": 1,
+          "at_mm": [
+            25.0,
+            4.0
+          ],
+          "objects": [
+            "e170",
+            "e171"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 16.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "S5V",
+          "layer": 1,
+          "at_mm": [
+            11.54,
+            3.0
+          ],
+          "objects": [
+            "e172",
+            "e173"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 4.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "S5V",
+          "layer": 1,
+          "at_mm": [
+            27.0,
+            3.0
+          ],
+          "objects": [
+            "e173",
+            "e174"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 15.46
+        },
+        {
+          "kind": "right_angle",
+          "net": "S_PWM",
+          "layer": 1,
+          "at_mm": [
+            14.08,
+            2.0
+          ],
+          "objects": [
+            "e175",
+            "e176"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 5.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "S_PWM",
+          "layer": 1,
+          "at_mm": [
+            29.0,
+            2.0
+          ],
+          "objects": [
+            "e176",
+            "e177"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 14.92
+        },
+        {
+          "kind": "right_angle",
+          "net": "M_A",
+          "layer": 1,
+          "at_mm": [
+            43.0,
+            1.0
+          ],
+          "objects": [
+            "e178",
+            "e179"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 6.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "M_A",
+          "layer": 1,
+          "at_mm": [
+            31.0,
+            1.0
+          ],
+          "objects": [
+            "e179",
+            "e180"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 12.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            47.0,
+            5.0
+          ],
+          "objects": [
+            "e181",
+            "e182"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 4.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            47.0,
+            25.0
+          ],
+          "objects": [
+            "e182",
+            "e183"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 14.0
+        },
+        {
+          "kind": "right_angle",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            33.0,
+            25.0
+          ],
+          "objects": [
+            "e183",
+            "e184"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 3.0
+        }
+      ]
+    },
+    "electrical_baseline": {
+      "input_sha256": "526b4d2ad12c165d5fdd50fdfbe7d0d7d98d09c90a97fd37d4b464b66cf27974",
+      "copper_layers": [
+        1,
+        2
+      ],
+      "named_track_nets": 9,
+      "assigned_straight_segments": 79,
+      "counts": {
+        "short_leg": 38,
+        "acute_return": 1,
+        "right_angle": 1
+      },
+      "candidates": [
+        {
+          "kind": "short_leg",
+          "net": "S_RET",
+          "layer": 1,
+          "at_mm": [
+            24.6,
+            27.4
+          ],
+          "objects": [
+            "e157",
+            "e158"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "S_RET",
+          "layer": 1,
+          "at_mm": [
+            24.6,
+            27.6
+          ],
+          "objects": [
+            "e158",
+            "e159"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "acute_return",
+          "net": "S_PWM",
+          "layer": 1,
+          "at_mm": [
+            14.0,
+            7.0
+          ],
+          "objects": [
+            "e160",
+            "e161"
+          ],
+          "angle_deg": 45.0,
+          "shorter_leg_mm": 0.08
+        },
+        {
+          "kind": "right_angle",
+          "net": "S5V",
+          "layer": 2,
+          "at_mm": [
+            11.6,
+            7.0
+          ],
+          "objects": [
+            "e165",
+            "e166"
+          ],
+          "angle_deg": 90.0,
+          "shorter_leg_mm": 0.06
+        },
+        {
+          "kind": "short_leg",
+          "net": "S5V",
+          "layer": 2,
+          "at_mm": [
+            26.6,
+            27.4
+          ],
+          "objects": [
+            "e169",
+            "e170"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "S5V",
+          "layer": 2,
+          "at_mm": [
+            26.6,
+            27.6
+          ],
+          "objects": [
+            "e170",
+            "e171"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            42.0,
+            5.4
+          ],
+          "objects": [
+            "e173",
+            "e174"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            41.8,
+            5.6
+          ],
+          "objects": [
+            "e174",
+            "e175"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            41.6,
+            5.6
+          ],
+          "objects": [
+            "e175",
+            "e176"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "M_B",
+          "layer": 1,
+          "at_mm": [
+            41.4,
+            5.8
+          ],
+          "objects": [
+            "e176",
+            "e177"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "M_A",
+          "layer": 2,
+          "at_mm": [
+            38.8,
+            11.2
+          ],
+          "objects": [
+            "e180",
+            "e181"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "M_A",
+          "layer": 2,
+          "at_mm": [
+            38.8,
+            11.4
+          ],
+          "objects": [
+            "e181",
+            "e182"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_SDA",
+          "layer": 1,
+          "at_mm": [
+            37.4,
+            18.6
+          ],
+          "objects": [
+            "e184",
+            "e185"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_SDA",
+          "layer": 1,
+          "at_mm": [
+            37.2,
+            18.6
+          ],
+          "objects": [
+            "e185",
+            "e186"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_SDA",
+          "layer": 1,
+          "at_mm": [
+            23.0,
+            28.2
+          ],
+          "objects": [
+            "e190",
+            "e191"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_SCL",
+          "layer": 2,
+          "at_mm": [
+            37.4,
+            20.6
+          ],
+          "objects": [
+            "e192",
+            "e193"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_SCL",
+          "layer": 2,
+          "at_mm": [
+            37.2,
+            20.6
+          ],
+          "objects": [
+            "e193",
+            "e194"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_SCL",
+          "layer": 2,
+          "at_mm": [
+            21.0,
+            28.2
+          ],
+          "objects": [
+            "e198",
+            "e199"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            35.4,
+            29.2
+          ],
+          "objects": [
+            "e203",
+            "e204"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            35.2,
+            29.4
+          ],
+          "objects": [
+            "e204",
+            "e205"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            35.2,
+            29.6
+          ],
+          "objects": [
+            "e205",
+            "e206"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            34.6,
+            30.2
+          ],
+          "objects": [
+            "e206",
+            "e207"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            34.4,
+            30.2
+          ],
+          "objects": [
+            "e207",
+            "e208"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            34.2,
+            30.4
+          ],
+          "objects": [
+            "e208",
+            "e209"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            23.8,
+            30.4
+          ],
+          "objects": [
+            "e209",
+            "e210"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            23.6,
+            30.2
+          ],
+          "objects": [
+            "e210",
+            "e211"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            23.4,
+            30.2
+          ],
+          "objects": [
+            "e211",
+            "e212"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            19.4,
+            28.6
+          ],
+          "objects": [
+            "e214",
+            "e215"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C_RET",
+          "layer": 1,
+          "at_mm": [
+            19.4,
+            28.4
+          ],
+          "objects": [
+            "e215",
+            "e216"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            35.4,
+            29.2
+          ],
+          "objects": [
+            "e218",
+            "e219"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            35.2,
+            29.4
+          ],
+          "objects": [
+            "e219",
+            "e220"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            35.2,
+            29.6
+          ],
+          "objects": [
+            "e220",
+            "e221"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            34.6,
+            30.2
+          ],
+          "objects": [
+            "e221",
+            "e222"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            34.4,
+            30.2
+          ],
+          "objects": [
+            "e222",
+            "e223"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            34.2,
+            30.4
+          ],
+          "objects": [
+            "e223",
+            "e224"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            21.8,
+            30.4
+          ],
+          "objects": [
+            "e224",
+            "e225"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.28284
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            21.6,
+            30.2
+          ],
+          "objects": [
+            "e225",
+            "e226"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            21.4,
+            30.2
+          ],
+          "objects": [
+            "e226",
+            "e227"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            17.4,
+            28.6
+          ],
+          "objects": [
+            "e229",
+            "e230"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        },
+        {
+          "kind": "short_leg",
+          "net": "C3V3",
+          "layer": 2,
+          "at_mm": [
+            17.4,
+            28.4
+          ],
+          "objects": [
+            "e230",
+            "e231"
+          ],
+          "angle_deg": 135.0,
+          "shorter_leg_mm": 0.2
+        }
+      ]
+    },
+    "final": {
+      "input_sha256": "46c4bc8e74a01ea64920b9002600c495df78f9c8766d917e462b4e0a28ac25fb",
+      "copper_layers": [
+        1,
+        2
+      ],
+      "named_track_nets": 9,
+      "assigned_straight_segments": 30,
+      "counts": {},
+      "candidates": []
+    }
+  },
+  "same_layer_parallel_logic": {
+    "logic_nets": [
+      "C_SCL",
+      "C_SDA",
+      "S_PWM"
+    ],
+    "width_mm": 0.5,
+    "three_width_pitch_mm": 1.5,
+    "method": "Measured segments with parallel centerlines and positive projected overlap on the same layer. Power, returns, motor conductors and broadside coupling are outside this comparison.",
+    "comparisons": [
+      {
+        "nets": [
+          "S_PWM",
+          "C_SCL"
+        ],
+        "layer": 1,
+        "overlap_mm": 1.357645,
+        "center_distance_mm": 9.956063
+      },
+      {
+        "nets": [
+          "S_PWM",
+          "C_SCL"
+        ],
+        "layer": 1,
+        "overlap_mm": 4.5,
+        "center_distance_mm": 5.5
+      }
+    ]
+  }
+}

@@ -14,11 +14,11 @@
 
 这块 50 × 32 mm 的检具转接板连接升降相机、舵机、电机和台架。设计者先按活动行程选线和摆座，再画原理图、布局和布线。首稿的 18 个引脚全都对得上针表，实际底层铜线却穿过了相机座的其他通孔。图中蓝色为底层，金色为顶层，均从对应版本的 Gerber 绘制。
 
-| 首稿布线，原生 DRC 26 条 | 保留器件和板位，本地重布后 DRC 0 条 |
+| 电气重布稿 · 仍有入盘直角和短折线 | 修订终稿 R2 · 21 处转向均为 45° |
 | --- | --- |
-| [![首稿铜图，J1 的底层走线穿过同排焊盘](examples/sliding-fixture/draft-copper.png)](examples/sliding-fixture/draft-copper.png) | [![重布后铜图，九个网络独立导通](examples/sliding-fixture/final-copper.png)](examples/sliding-fixture/final-copper.png) |
+| [![前一稿铜图，上边和舵机焊盘附近有细碎折线](examples/sliding-fixture/intermediate-copper.png)](examples/sliding-fixture/intermediate-copper.png) | [![终稿顶底铜，三条舵机线并行斜出，九网独立导通](examples/sliding-fixture/final-copper.png)](examples/sliding-fixture/final-copper.png) |
 
-重布后在专业版中复开署名工程，9 网全部导通，0 开路、0 短路，最近异网铜距 0.400 mm，要求为 0.22 mm。案例给出了两端线长基准、18 针独立针表、原理图、前后两份制造包和复验命令。接插件代号取自试题的内部规格，首件线束和实物装配仍待验证。[完整制作记录](examples/sliding-fixture/README.md) · [下载该板工程](examples/sliding-fixture/sliding-fixture.epro2)
+电气重布稿虽然 DRC 为 0，舵机座入盘仍有 1 处直角、1 处锐角折返，全板还有 38 个短段拐点。修订终稿保留相同器件、针序和板位，79 段铜线精简到 30 段，最短段 1.414 mm，0 过孔。复开并逐段对照制造铜后，9 网独立导通，0 开路、0 短路，最近异网铜距 0.400 mm，要求为 0.22 mm。案例保留了含短路的独立首稿和三个阶段的复验材料。首件线束和实物装配仍待验证。[查看三版对照](examples/sliding-fixture/README.md) · [下载终稿工程](examples/sliding-fixture/sliding-fixture.epro2) · [走线形状与八条规则](skills/easyeda-pcb-workflow/references/routing-review.md)
 
 ## 可在编辑器里打开的另外三块板
 

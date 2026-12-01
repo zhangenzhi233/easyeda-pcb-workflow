@@ -18,29 +18,37 @@
 
 在原理图中放四只带电气属性的连接器，给 18 个脚接线和命名。从 J1.1 沿 `C3V3` 可追到 J4.1，从 J3.2 沿 `M_B` 可追到 J4.9。在 PCB 上逐个复核针 1 的坐标、其余针脚的递增方向和节距，再到制造包里量通孔、盘形和盘径。两份网表与独立针表的 18 个脚逐项一致。[原理图](schematic.pdf) · [原理图网表](evidence/schematic.enet) · [PCB 网表](evidence/pcb.enet)
 
-## 用实际铜层复查首稿和重布稿
+## 首稿、电气重布稿与修订终稿
 
-| 首稿布线 · 含短路 | 本地重布 · 已验铜 |
-| --- | --- |
-| [![首稿顶底铜叠图](draft-copper.png)](draft-copper.png) | [![重布后的顶底铜叠图](final-copper.png)](final-copper.png) |
-
-两张图都从元件面看，蓝色显示底层，金色显示顶层。看右侧相机座 J1，首稿从最上面的针 1 沿底层向下走，同一条铜线直接穿过针 2、3、4 的金属化通孔。原理图 ERC 为 0，两份网表也相符。重开 PCB 后，DRC 列出了 26 条实际间距为零的违规。
-
-评审保留原电路、封装、针序和布局，给本地布线器设 0.50 mm 等线宽、0.22 mm 最小间距，再次从工程导出 Gerber 和钻孔。公开展示版在两种布线上都把功能丝印移到对应接口旁，并加上可编辑署名。两版的焊盘和线段几何分别与当时的首稿和重布稿一致。
-
-| 从各版工程独立导出的结果 | 首稿布线 | 本地重布 |
+| 独立首稿 · 含短路 | 电气重布稿 · 仍有布线形状问题 | 修订终稿 R2 |
 | --- | --- | --- |
-| 原理图 ERC / 已接引脚 / 网络 | 0 条 / 18 / 9 | 0 条 / 18 / 9 |
-| 连接器焊盘位置、盘形、孔径 | 18 个均符合题面 | 18 个均符合题面 |
-| PCB DRC | 26 条间距违规 | 0 条 |
-| 制造铜 | 六个相机与电机网络短为一组，三个舵机网络短为一组 | 9 网独立导通，0 开路、0 短路，最近异网铜距 0.400 mm |
-| 实际铜线 | 32 段，宽 0.50 mm | 79 段，宽 0.50 mm，0 过孔 |
+| [![首稿顶底铜](draft-copper.png)](draft-copper.png) | [![电气重布稿铜图](intermediate-copper.png)](intermediate-copper.png) | [![修订终稿铜图](final-copper.png)](final-copper.png) |
 
-[首稿制造包（含短路，仅作反例）](evidence/draft-shorted-gerber.zip) · [重布稿 Gerber 与钻孔](evidence/final-gerber.zip) · [原生检查与成品铜测量值](evidence/checks.json)
+三张图均从元件面看，比例相同。蓝色为底层，金色为顶层。盲测时设计者只拿到需求和当时的 25 文件 Skill。首稿 J1.1 的底层铜线向下穿过同排另外三个金属化孔，短接了不同网络。三版的器件、针序和板位相同。公开展示时统一整理了接口功能丝印，并加上可编辑署名。
+
+用本地程序重布后，原生 DRC 和制造铜开短路都通过。再看这份电气重布稿，J2.2 的底层 `S5V` 从真实脚心横移 0.06 mm 后直角转向，J2.3 的顶层 `S_PWM` 向左走了 0.08 mm 再斜折回来。两处都藏在焊盘内。相机走线接近板顶时还有连续的阶梯状折线。
+
+终稿让三根舵机线从真实脚心成组斜出，接近台架座后各转一次进入相应焊盘。相机线在顶边的碎折线合并为长斜线和直线。沿两层重新量出 30 段铜线，并逐段与新 Gerber 的端点比对。全板 21 处转向均为 45°，对应线段内角为 135°。
+
+| 对同一块板做的检查 | 首稿布线 | 电气重布稿 | 修订终稿 R2 |
+| --- | ---: | ---: | ---: |
+| PCB DRC | 26 条 | 0 | 0 |
+| 制造铜 | 9 网短为两组 | 0 开路、0 短路 | 0 开路、0 短路 |
+| 原理图 ERC / 逐针一致 / 网络数 | 0 / 18 / 9 | 0 / 18 / 9 | 0 / 18 / 9 |
+| 铜线段数（每段宽 0.50 mm） | 32 | 79 | 30 |
+| 同层直角 / 锐角折返 | 22 / 0 | 1 / 1 | 0 / 0 |
+| 另列的短段拐点（较短边 < 0.50 mm） | 0 | 38 | 0 |
+| 最近异网铜距（含焊盘） | 接触 | 0.400 mm | 0.400 mm |
+
+扫描按拐点计数，一条短段的两端可能各记一次。终稿最短线段 1.414 mm，0 个过孔，所有 18 个焊盘的位置、盘形和孔径均符合题面。成品铜的最小异网距离包括焊盘，做 3W 评估时应另量两条长平行信号的中心距。此低速无源板没有差分对、时序匹配组或相邻电源／地平面对。[逐网、逐层拐点及坐标](evidence/bend-review.json) · [原生 DRC 与成品铜测量值](evidence/checks.json) · [八条规则的适用条件](../../skills/easyeda-pcb-workflow/references/routing-review.md)
+
+按 3W 的中心距口径，只取本板的三条单端逻辑信号 `C_SCL`、`C_SDA`、`S_PWM`，检查同层、平行且长度投影相重叠的异网线段。实际最近的是顶层 `S_PWM` 和 `C_SCL`，中心距 5.50 mm，平行重叠 4.50 mm。本板 3W 为 1.50 mm。电源、电机线和跨层耦合另行评估，这个几何数值不能代替串扰波形实测。[检查范围与测量值](evidence/bend-review.json)
+
+[独立首稿制造包（短路反例）](evidence/draft-shorted-gerber.zip) · [电气重布稿制造包](evidence/intermediate-gerber.zip) · [修订终稿 Gerber 与钻孔](evidence/final-gerber.zip) · [修订终稿可编辑工程](sliding-fixture.epro2)
 
 ## 在自己的电脑上复验
 
-克隆仓库后，在仓库根目录运行以下 PowerShell。`uv` 会按脚本声明加载 CAM 解析依赖。第一段只读取随仓库发布的两份网表和制造包，不需要打开 EDA。
+在克隆的仓库根目录运行以下 PowerShell。`uv` 按脚本声明加载依赖。预期前两项分别输出 `match` 和 `clear`，第三项的 `counts` 为空，表示终稿在本次形状扫描中没有候选问题。
 
 ```powershell
 $s = 'skills/easyeda-pcb-workflow/scripts'
@@ -48,16 +56,13 @@ $c = 'examples/sliding-fixture'
 $e = "$c/evidence"
 uv run --script "$s/compare_enets.py" "$e/schematic.enet" "$e/pcb.enet" --expect "$c/pins.csv"
 uv run --script "$s/check_two_layer_copper.py" "$e/final-gerber.zip" "$e/pcb.enet" ./final-copper.json --clearance 0.22 --front-silk-profile
-uv run --script "$s/check_two_layer_copper.py" "$e/draft-shorted-gerber.zip" "$e/pcb.enet" ./draft-copper.json --clearance 0.22
+uv run --script "$s/review_routes.py" "$c/sliding-fixture.epro2" --short-mm 0.50 --fail-on-findings
 ```
 
-依次应得到 `match`、`clear`、`review`。第三条命令以状态码 1 退出，两组短接的网名在 `draft-copper.json`。两种布线的焊盘针序和网表相同，因而能用同一份 PCB 网表对照两份铜层。
-
-要从头做一次重布，在同一目录运行下面两条。使用全新的输出文件名和目录，生成后在嘉立创 EDA 专业版导入 `SlidingGaugeAdapter_R1.epro2`。也可以用 Skill 的原生命令重新导出网表与 Gerber。[复开与导出命令](../../skills/easyeda-pcb-workflow/references/native-commands.md)
+要复现首稿的短路，输入 `draft-shorted-gerber.zip` 和同一份 PCB 网表，输出文件换成 `draft-copper.json`。预期结果是 `review` 和两组短路网名，命令退出码为 1。要重建终稿工程，运行下面一条命令，使用新的输出目录，然后在嘉立创专业版导入 `SlidingGaugeAdapter_R2.epro2`。[复开与导出命令](../../skills/easyeda-pcb-workflow/references/native-commands.md)
 
 ```powershell
-uv run --script "$s/route_passive.py" "$c/draft-plan.json" ./routed.json --width 0.50 --clearance 0.22
-uv run --script "$s/passive_plan.py" ./routed.json ./sliding-fixture-rebuild
+uv run --script "$s/passive_plan.py" "$c/final-plan.json" ./sliding-fixture-r2
 ```
 
-当时的独立设计者是低推理档 GPT-5.6 Luna，只收到需求和当时的 25 文件 Skill，一次交稿用时 5 分 31 秒。保留其布局后的本地布线计算用时 1.27 秒，另行花时间复开、出图和检查。实际生产还需拿相机、舵机和电机首件做全行程插拔，确认尾插和线夹。[设计输入数据，含首稿走线](draft-plan.json)
+独立设计者 GPT-5.6 Luna 低推理档一次交稿用时 5 分 31 秒。本地几何布线从首稿得到电气重布稿用时 1.27 秒。终稿另做了走线整理、专业版复开、制造包复查。这三步的耗时未计入 1.27 秒。首件还需核实相机和舵机的全行程、插拔空间、电机尾插和线夹。[首稿走线数据](draft-plan.json) · [终稿逐网走线数据](final-plan.json)

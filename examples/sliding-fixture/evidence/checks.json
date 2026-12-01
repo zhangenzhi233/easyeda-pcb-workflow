@@ -49,8 +49,45 @@
       "top_silk_to_mask_clearance_mm": 0.25061
     },
     "final": {
-      "exchange_sha256": "526b4d2ad12c165d5fdd50fdfbe7d0d7d98d09c90a97fd37d4b464b66cf27974",
+      "exchange_sha256": "46c4bc8e74a01ea64920b9002600c495df78f9c8766d917e462b4e0a28ac25fb",
       "gerber_file": "final-gerber.zip",
+      "gerber_sha256": "69d6c38aff6cf83913bf1fadceb03694b7f3d1cc0e4bc13184d26982782cd9eb",
+      "schematic_erc": 0,
+      "pcb_drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0
+      },
+      "drc_by_type": {},
+      "assigned_pins": 18,
+      "net_count": 9,
+      "independent_pin_checks": 18,
+      "outline_mm": [
+        50.0,
+        32.0
+      ],
+      "mounting_holes": [],
+      "plated_pad_centers_checked": 18,
+      "pad_geometry_mismatches": [],
+      "copper_status": "clear",
+      "opens": {},
+      "shorted_net_groups": [],
+      "copper_strokes_by_width_mm": {
+        "0.5": 30
+      },
+      "top_silk_to_mask_clearance_mm": 0.25061,
+      "min_distinct_net_clearance_mm": 0.40002,
+      "vias": 0,
+      "shortest_segment_mm": 1.414214,
+      "route_length_mm": 233.457437,
+      "number_of_45_degree_changes": 21,
+      "cam_straight_segments_matched": 30,
+      "bend_scan_threshold_mm": 0.5,
+      "bend_findings": {}
+    },
+    "electrical_baseline": {
+      "exchange_sha256": "526b4d2ad12c165d5fdd50fdfbe7d0d7d98d09c90a97fd37d4b464b66cf27974",
+      "gerber_file": "intermediate-gerber.zip",
       "gerber_sha256": "c54fd8ebc18e31a9342e7aa5ee3b23f357ff2b24e5c405a41ec288aee4ba1c65",
       "schematic_erc": 0,
       "pcb_drc": {

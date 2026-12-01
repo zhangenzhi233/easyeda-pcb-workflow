@@ -1,20 +1,20 @@
 {
   "version": "2.0.0",
-  "projectId": "b031626cecb09afa49533eeb982cb7975e4be78f0320ea74603b3b913d1da70b",
+  "projectId": "de5fe788914284f2f479627ba8b3b6182cdebf6d3d056be167a4316040f487de",
   "components": {
-    "82ed937612b15a99af5aca2950d6b543": {
+    "68ca49525cdd51ea88cc06dd395c26ce": {
       "props": {
-        "Footprint": "d8c4c07956585af799e98e962749abac",
+        "Footprint": "086edc5b42285e5c909e1fbab527db32",
         "Designator": "J1",
         "Name": "C4-R P4 camera",
         "Add into BOM": "yes",
         "Manufacturer Part": "C4-R",
-        "Unique ID": "82ed937612b15a99af5aca2950d6b543",
+        "Unique ID": "68ca49525cdd51ea88cc06dd395c26ce",
         "FootprintName": "C4-R",
         "Channel ID": "$1I1",
         "Value": "C4-R P4 camera",
         "DeviceName": "C4-R_C4-R P4 camera_C4-R",
-        "Device": "c1f0ce2b865e5088996ebb6df53e0740",
+        "Device": "33c04d08209a58d2829a00409acdeabe",
         "Group ID": "",
         "Reuse Block": "",
         "PCB Layer": "TopLayer",
@@ -53,19 +53,19 @@
       },
       "altLibs": {}
     },
-    "ac87f2a8f0ce559994b81a7026586d72": {
+    "f1cb2956c8525b3fbc23f2ddc876380c": {
       "props": {
-        "Footprint": "59a2ae5951c65c8b94d21691fe83f321",
+        "Footprint": "500c753f8568506c92f85ec17af52334",
         "Designator": "J2",
         "Name": "S3-U servo",
         "Add into BOM": "yes",
         "Manufacturer Part": "S3-U",
-        "Unique ID": "ac87f2a8f0ce559994b81a7026586d72",
+        "Unique ID": "f1cb2956c8525b3fbc23f2ddc876380c",
         "FootprintName": "S3-U",
         "Channel ID": "$1I2",
         "Value": "S3-U servo",
         "DeviceName": "S3-U_S3-U servo_S3-U",
-        "Device": "63d95df8a7a05ed8819d6de6dccc5fd0",
+        "Device": "08a6c6f442285e95b0f44d8f61ef27f1",
         "Group ID": "",
         "Reuse Block": "",
         "PCB Layer": "TopLayer",
@@ -97,19 +97,19 @@
       },
       "altLibs": {}
     },
-    "eba19780599a56199f1abc86dff7e94c": {
+    "9e9a3677095c529ba0725267dad5685d": {
       "props": {
-        "Footprint": "0485e258ad9f558f889c62eff985602b",
+        "Footprint": "02d488b8b3575d0b80f925cc3999cce3",
         "Designator": "J3",
         "Name": "M2-L motor",
         "Add into BOM": "yes",
         "Manufacturer Part": "M2-L",
-        "Unique ID": "eba19780599a56199f1abc86dff7e94c",
+        "Unique ID": "9e9a3677095c529ba0725267dad5685d",
         "FootprintName": "M2-L",
         "Channel ID": "$1I3",
         "Value": "M2-L motor",
         "DeviceName": "M2-L_M2-L motor_M2-L",
-        "Device": "dd598a55ff165b74a3cbe990fda9b01f",
+        "Device": "23cfa7d17dfe52fdad1601d122a4c593",
         "Group ID": "",
         "Reuse Block": "",
         "PCB Layer": "TopLayer",
@@ -134,19 +134,19 @@
       },
       "altLibs": {}
     },
-    "d4d36e312bc35f378e45340212cbdca6": {
+    "6060e00a5bdd56bf870f28026da70bc9": {
       "props": {
-        "Footprint": "9c3a43aa07c25b1dad7de3453f7de20a",
+        "Footprint": "f3ef28b281415b3cbdc5ef4c3083cdd5",
         "Designator": "J4",
         "Name": "T9-U bench",
         "Add into BOM": "yes",
         "Manufacturer Part": "T9-U",
-        "Unique ID": "d4d36e312bc35f378e45340212cbdca6",
+        "Unique ID": "6060e00a5bdd56bf870f28026da70bc9",
         "FootprintName": "T9-U",
         "Channel ID": "$1I4",
         "Value": "T9-U bench",
         "DeviceName": "T9-U_T9-U bench_T9-U",
-        "Device": "b404fc51b7ce5e46a316b96b2b4fab7b",
+        "Device": "be5193df37305bd98c6f0390208036b6",
         "Group ID": "",
         "Reuse Block": "",
         "PCB Layer": "TopLayer",
