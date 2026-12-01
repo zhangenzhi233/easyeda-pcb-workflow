@@ -1,26 +1,51 @@
 # 嘉立创 EDA 专业版 PCB 绘制与验收
 
-一个可以在 Codex 中调用的中文技能。它从原理图和引脚表开始，检查布局、走线和回流，整理元件位号和排针丝印，最后用实际导出的网表与 Gerber 核对成品。适用于双层板、四层板和六层板。
+一份给 Codex 使用的中文 PCB 设计 Skill。它把整机尺寸、接口针序和线束要求带进原理图与布局，再用嘉立创专业版复开工程，逐针核对网表，沿制板用的实际铜层检查导通。仓库有四份可编辑工程，以及能重跑的滑台检具案例。
+
+[下载 Skill ZIP](dist/easyeda-pcb-workflow.zip) · [查看 Skill](skills/easyeda-pcb-workflow/SKILL.md) · [跟做一块双层板](examples/sliding-fixture/README.md) · [四层与六层盲测记录](docs/blind-tests.md)
+
+## 两块板怎样装进一辆车
+
+![智能车主控板和电机驱动板的原生 3D，标有车头方向及相机、舵机、电源、电机和板间插座](docs/images/m1-boards.png)
+
+主控板 R2.9 横装在门架前，驱动板 R8.6 纵装在后方。相机与舵机就近接主控，左右电机各用一条六芯线接驱动。我们在整车模型里依次插入相邻线束，再试拔目标插头。主控四芯电源座到 U3 只有 0.73 mm，这一处进入了首装检查单。两块板的 398 和 219 个原理图电气引脚已复核，四层制造铜均为 0 开路、0 短路。[看接口、线束与检修动作](docs/m1-integration.md)
+
+## 一块板的制作过程
+
+这块 50 × 32 mm 的检具转接板连接升降相机、舵机、电机和台架。设计者先按活动行程选线和摆座，再画原理图、布局和布线。首稿的 18 个引脚全都对得上针表，实际底层铜线却穿过了相机座的其他通孔。图中蓝色为底层，金色为顶层，均从对应版本的 Gerber 绘制。
+
+| 首稿布线，原生 DRC 26 条 | 保留器件和板位，本地重布后 DRC 0 条 |
+| --- | --- |
+| [![首稿铜图，J1 的底层走线穿过同排焊盘](examples/sliding-fixture/draft-copper.png)](examples/sliding-fixture/draft-copper.png) | [![重布后铜图，九个网络独立导通](examples/sliding-fixture/final-copper.png)](examples/sliding-fixture/final-copper.png) |
+
+重布后在专业版中复开署名工程，9 网全部导通，0 开路、0 短路，最近异网铜距 0.400 mm，要求为 0.22 mm。案例给出了两端线长基准、18 针独立针表、原理图、前后两份制造包和复验命令。接插件代号取自试题的内部规格，首件线束和实物装配仍待验证。[完整制作记录](examples/sliding-fixture/README.md) · [下载该板工程](examples/sliding-fixture/sliding-fixture.epro2)
+
+## 可在编辑器里打开的另外三块板
+
+在嘉立创 EDA 专业版导入对应的 `.epro2`，可查看原理图和 PCB，也可选中顶层丝印的 `@zhangenzhi233`。下图来自各自署名版的制造层。
+
+| TC264D 主控板 R2.4 · 四层 | 双路电机驱动板 R8.2 · 四层 | PulseLab-A 测试板 · 双层 |
+| --- | --- | --- |
+| [![主控板顶面](examples/tc264d-main-r2.4/top.png)](examples/tc264d-main-r2.4/top.png) | [![驱动板顶面](examples/motor-driver-r8.2/top.png)](examples/motor-driver-r8.2/top.png) | [![PulseLab-A 顶面](examples/pulselab-a/top.png)](examples/pulselab-a/top.png) |
+| 沿主控检查去耦、时钟、下载口和双排接口的逐针标识。[下载主控工程](examples/tc264d-main-r2.4/tc264d-main-r2.4.epro2) | 对照左右电桥，检查功率通路、分流取样和端子极性。[下载驱动工程](examples/motor-driver-r8.2/motor-driver-r8.2.epro2) | 从方波发生器追到快慢两路滤波与缓冲输出，练习原理图与 PCB 互查。[下载测试板工程](examples/pulselab-a/pulselab-a.epro2) |
+
+三份工程在专业版 4.1.93 复开，ERC 和 DRC 均为 0，分别核对了 311、201、62 个已分配网络的引脚。主控起振、驱动温升及带载性能要在实板上测量。
+
+## 这份 Skill 怎样做出来
+
+四套 PCB 课程提供了起点。我们为 146 集建立音轨索引，用画面复核关键步骤，选出 21 个能直接回看操作的时间点。符号与焊盘针号、去耦位置、四层 SDRAM 的端点分组、六层 DDR3 与 HDMI 的参考层，都写到了相应设计阶段。随后用陌生板盲测检查模型会漏做哪些步骤。电流环板暴露了空原理图和制造尺寸错误，三位 DAC 暴露了丝印和封装焊盘偏差。滑台和多层板的交稿又促成了线束核算与首条电气链路检查。[课程、时间点及采用的方法](skills/easyeda-pcb-workflow/references/sources.md) · [盲测及改动记录](docs/blind-tests.md)
+
+编辑接口参考了 easyeda/easyeda-api-skill 的官方 API 和 zhoushoujianwork/easyeda-agent 的写后读回方法。这里展示的专业版工程复开、网表和制造包导出使用本机嘉立创专业版 CLI。[官方 API 来源](https://github.com/easyeda/easyeda-api-skill) · [easyeda-agent 来源](https://github.com/zhoushoujianwork/easyeda-agent)
 
 ## 安装与使用
 
-[下载技能 ZIP](dist/easyeda-pcb-workflow.zip)，将其中的 `easyeda-pcb-workflow` 整个文件夹放入用户目录的 `.codex/skills/`，打开新的 Codex 会话即可。要在一个项目内使用，也可放入该项目的 `.agents/skills/`。技能入口是 [SKILL.md](skills/easyeda-pcb-workflow/SKILL.md)。
+下载并解压 [Skill ZIP](dist/easyeda-pcb-workflow.zip)，把里面的 `easyeda-pcb-workflow` 文件夹放入用户目录下的 `.codex/skills/`，再打开新的 Codex 会话。单个项目使用时，也可放入项目的 `.agents/skills/`。安装包共 26 个文件，含 12 个 Python 工具。
 
-例如，可以在工程所在目录发出这条请求。
+> 用 $easyeda-pcb-workflow 按相机的最高、最低位置和舵机转向极限选线，确定连接器板位和出线方向。画完后复开工程，用独立针表和 Gerber 检查每根线，留下可复查的结果。
 
-> 用 $easyeda-pcb-workflow 从我圈出的拐点开始复查整块板，先检查同层折返、冗余地线和双排接口丝印，再说明最终制造文件中核实了哪些项目。
-
-审查时可以直接查阅[走线与接地](skills/easyeda-pcb-workflow/references/routing-review.md)、[元件和接口丝印](skills/easyeda-pcb-workflow/references/silkscreen.md)及[验收方法和三个只读脚本的用法](skills/easyeda-pcb-workflow/references/verification.md)。[参考项目与课程](skills/easyeda-pcb-workflow/references/sources.md)列出了上游项目和课程分集。
-
-## 可编辑样例
-
-在嘉立创 EDA 专业版中导入对应的 `.epro2` 文件，即可查看原理图和 PCB。在 PCB 的**顶层丝印层**可以选中并编辑 `@zhangenzhi233`。三张预览均由对应署名工程导出的制板图层绘制。
-
-| TC264D 主控板 R2.4 | 双路电机驱动板 R8.2 | PulseLab‑A 测试板 |
-| --- | --- | --- |
-| [![TC264D 主控板顶面](examples/tc264d-main-r2.4/top.png)](examples/tc264d-main-r2.4/top.png) | [![双路驱动板顶面](examples/motor-driver-r8.2/top.png)](examples/motor-driver-r8.2/top.png) | [![PulseLab-A 顶面](examples/pulselab-a/top.png)](examples/pulselab-a/top.png) |
-| 四层。可沿主控检查去耦、时钟、下载口，以及双排接口的逐针标识。 | 四层。可对照左右两个电桥，检查功率通路、分流取样和端子标识。 | 双层。可从方波发生器追踪到快慢两路滤波与缓冲输出，练习原理图和板图互查。 |
-| [下载主控板工程](examples/tc264d-main-r2.4/tc264d-main-r2.4.epro2) | [下载驱动板工程](examples/motor-driver-r8.2/motor-driver-r8.2.epro2) | [下载测试板工程](examples/pulselab-a/pulselab-a.epro2) |
-
-在嘉立创 EDA 专业版 4.1.93 复开三份设计后，原理图 ERC 和 PCB DRC 均为 0。主控、驱动、测试板分别核对了 311、201、62 个已分配网络的引脚。导出的顶层丝印都包含署名，署名距阻焊开窗最近分别为 7.733、1.781、2.231 mm。电机驱动的温升、主控起振和整机带载等性能仍需在实板上测量。
-
+| 做到哪一步 | 对应的工作方法 |
+| --- | --- |
+| 根据设备定接口 | [每块板的需求单](skills/easyeda-pcb-workflow/references/requirements.md) · [整机线束、接口摆位与线长](skills/easyeda-pcb-workflow/references/harness.md) |
+| 画原理图和 PCB | [原生工程与命令](skills/easyeda-pcb-workflow/references/native-commands.md) · [各板型的布局布线方法](skills/easyeda-pcb-workflow/references/drawing.md) · [简单双层无源板的本地布线](skills/easyeda-pcb-workflow/references/passive-plan.md) |
+| 检查铜、回流和标注 | [整板走线与接地](skills/easyeda-pcb-workflow/references/routing-review.md) · [位号与逐孔丝印](skills/easyeda-pcb-workflow/references/silkscreen.md) · [网表和制造文件验收](skills/easyeda-pcb-workflow/references/verification.md) |
+| 查方法来历 | [四套课程、21 个操作时间点和上游项目](skills/easyeda-pcb-workflow/references/sources.md) · [盲测发现与 Skill 改动](docs/blind-tests.md) |

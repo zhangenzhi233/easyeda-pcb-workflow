@@ -1,0 +1,95 @@
+{
+  "camera": {
+    "A/C4-U": {
+      "paths_mm": [
+        111.2490309931942,
+        131.2490309931942
+      ],
+      "allowable_mm": [
+        136.2490309931942,
+        146.2490309931942
+      ],
+      "operation_clearance_mm": 22,
+      "required_clearance_mm": 19,
+      "fitting_cables": [],
+      "feasible": false
+    },
+    "A/C4-R": {
+      "paths_mm": [
+        106.85677655436824,
+        126.85677655436824
+      ],
+      "allowable_mm": [
+        131.85677655436825,
+        141.85677655436825
+      ],
+      "operation_clearance_mm": 8,
+      "required_clearance_mm": 14,
+      "fitting_cables": [],
+      "feasible": false
+    },
+    "B/C4-U": {
+      "paths_mm": [
+        86.21110255092798,
+        106.21110255092798
+      ],
+      "allowable_mm": [
+        111.21110255092798,
+        121.21110255092798
+      ],
+      "operation_clearance_mm": 12,
+      "required_clearance_mm": 19,
+      "fitting_cables": [
+        "FL125"
+      ],
+      "feasible": false
+    },
+    "B/C4-R": {
+      "paths_mm": [
+        89.0,
+        109.0
+      ],
+      "allowable_mm": [
+        114.0,
+        124.0
+      ],
+      "operation_clearance_mm": 20,
+      "required_clearance_mm": 14,
+      "fitting_cables": [
+        "FL125"
+      ],
+      "feasible": true
+    }
+  },
+  "servo": {
+    "left": {
+      "allowable_mm": [
+        92,
+        98
+      ],
+      "fits": true
+    },
+    "right": {
+      "allowable_mm": [
+        113,
+        119
+      ],
+      "fits": false
+    }
+  },
+  "motor": {
+    "installed_range_mm": [
+      76,
+      86
+    ],
+    "available_mm": [
+      78,
+      82
+    ],
+    "peak_A": 0.8,
+    "cable_peak_A": {
+      "ML80": 0.35,
+      "MH80": 1.4
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "RCJoin",
+  "size_mm": [22, 16],
+  "packages": {
+    "test-header": {"symbol": "connector", "pads": [["1",0,1.27,1.7,1.7,1.0,"RECT"],["2",0,-1.27,1.7,1.7,1.0,"ELLIPSE"]]},
+    "test-R": {"symbol": "resistor", "pads": [["1",-1,0,1.2,1.3,0,"RECT"],["2",1,0,1.2,1.3,0,"RECT"]]},
+    "test-C": {"symbol": "capacitor", "pads": [["1",-1,0,1.2,1.3,0,"RECT"],["2",1,0,1.2,1.3,0,"RECT"]]}
+  },
+  "parts": [
+    {"ref":"J1","package":"test-header","value":"BENCH","sch":[160,150],"at":[4,8],"ref_at":[2,11],"nets":{"1":"SIG","2":"RET"}},
+    {"ref":"R1","package":"test-R","value":"47k","sch":[380,150],"at":[10,10],"ref_at":[9,11.3],"nets":{"1":"SIG","2":"MID"}},
+    {"ref":"C1","package":"test-C","value":"1nF","sch":[590,150],"at":[14,6],"ref_at":[13,7.6],"nets":{"1":"MID","2":"RET"}}
+  ],
+  "routes": [
+    ["SIG",1,0.3,["J1.1",[7,9.27],[7.73,10],"R1.1"]],
+    ["MID",1,0.3,["R1.2",[12,10],[13,9],"C1.1"]],
+    ["RET",1,0.3,["C1.2",[15,4],[7,4],[4.27,6.73],"J1.2"]]
+  ],
+  "holes": [[19,12,2.0]],
+  "legend": [["SIG",6,11.6,0.75],["RET",5.4,5.7,0.75]]
+}

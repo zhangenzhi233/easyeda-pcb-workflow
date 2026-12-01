@@ -1,0 +1,378 @@
+{
+    "version": "2.0.0",
+    "projectId": "b031626cecb09afa49533eeb982cb7975e4be78f0320ea74603b3b913d1da70b",
+    "components": {
+        "82ed937612b15a99af5aca2950d6b543": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "J1",
+                "Device": "c1f0ce2b865e5088996ebb6df53e0740",
+                "Footprint": "d8c4c07956585af799e98e962749abac",
+                "PCB Layer": "Default",
+                "Symbol": "b8bed118ec325221a3ce015e2f5ae209",
+                "Unique ID": "82ed937612b15a99af5aca2950d6b543",
+                "Name": "C4-R P4 camera",
+                "Value": "C4-R P4 camera",
+                "Manufacturer Part": "C4-R",
+                "Group ID": "",
+                "Channel ID": "$1I1",
+                "Reuse Block": "",
+                "DeviceName": "C4-R_C4-R P4 camera_C4-R",
+                "FootprintName": "C4-R"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "C3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "C_RET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "C_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "C_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "ac87f2a8f0ce559994b81a7026586d72": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "J2",
+                "Device": "63d95df8a7a05ed8819d6de6dccc5fd0",
+                "Footprint": "59a2ae5951c65c8b94d21691fe83f321",
+                "PCB Layer": "Default",
+                "Symbol": "d0caa506efd155d9b0cd12e3d490d3da",
+                "Unique ID": "ac87f2a8f0ce559994b81a7026586d72",
+                "Name": "S3-U servo",
+                "Value": "S3-U servo",
+                "Manufacturer Part": "S3-U",
+                "Group ID": "",
+                "Channel ID": "$1I2",
+                "Reuse Block": "",
+                "DeviceName": "S3-U_S3-U servo_S3-U",
+                "FootprintName": "S3-U"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "S_RET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "S5V",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "S_PWM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "eba19780599a56199f1abc86dff7e94c": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "J3",
+                "Device": "dd598a55ff165b74a3cbe990fda9b01f",
+                "Footprint": "0485e258ad9f558f889c62eff985602b",
+                "PCB Layer": "Default",
+                "Symbol": "2dc976cdb5825ffcb71940ed84bc2744",
+                "Unique ID": "eba19780599a56199f1abc86dff7e94c",
+                "Name": "M2-L motor",
+                "Value": "M2-L motor",
+                "Manufacturer Part": "M2-L",
+                "Group ID": "",
+                "Channel ID": "$1I3",
+                "Reuse Block": "",
+                "DeviceName": "M2-L_M2-L motor_M2-L",
+                "FootprintName": "M2-L"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "M_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "M_B",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "d4d36e312bc35f378e45340212cbdca6": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "J4",
+                "Device": "b404fc51b7ce5e46a316b96b2b4fab7b",
+                "Footprint": "9c3a43aa07c25b1dad7de3453f7de20a",
+                "PCB Layer": "Default",
+                "Symbol": "66c76c55259851f3b7dcd73166920778",
+                "Unique ID": "d4d36e312bc35f378e45340212cbdca6",
+                "Name": "T9-U bench",
+                "Value": "T9-U bench",
+                "Manufacturer Part": "T9-U",
+                "Group ID": "",
+                "Channel ID": "$1I4",
+                "Reuse Block": "",
+                "DeviceName": "T9-U_T9-U bench_T9-U",
+                "FootprintName": "T9-U"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "C3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "C_RET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "C_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "C_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "S_RET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "6",
+                    "number": "6",
+                    "net": "S5V",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "7",
+                    "number": "7",
+                    "net": "S_PWM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "8",
+                    "number": "8",
+                    "net": "M_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "9",
+                    "number": "9",
+                    "net": "M_B",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "C3V3": {
+                "net": "C3V3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "C_RET": {
+                "net": "C_RET",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "C_SCL": {
+                "net": "C_SCL",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "C_SDA": {
+                "net": "C_SDA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "S_RET": {
+                "net": "S_RET",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "S5V": {
+                "net": "S5V",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "S_PWM": {
+                "net": "S_PWM",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "M_A": {
+                "net": "M_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "M_B": {
+                "net": "M_B",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

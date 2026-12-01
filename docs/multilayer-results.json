@@ -1,0 +1,70 @@
+{
+  "four": {
+    "original_files": 18,
+    "submission_sha256": "94e4c1e1c9ca6ec71c15d846070b24017562e0de1fe5c5700a353038c15db291",
+    "native_erc": 0,
+    "pcb_drc": 0,
+    "pcb_drc_state": "passed",
+    "schematic_objects": {
+      "components": 1,
+      "wires": 0
+    },
+    "pcb_objects": {
+      "components": 0,
+      "lines": 0,
+      "vias": 0
+    },
+    "schematic_enet": {
+      "parts": 0,
+      "pins": 0,
+      "assigned_pins": 0,
+      "named_nets": []
+    },
+    "pcb_enet": {
+      "parts": 0,
+      "pins": 0,
+      "assigned_pins": 0,
+      "named_nets": []
+    },
+    "reopened_copper_films": [
+      "Gerber_TopLayer.GTL",
+      "Gerber_BottomLayer.GBL"
+    ],
+    "gerber_reopened_status": "fail",
+    "original_manufacture_status": "fail"
+  },
+  "six": {
+    "original_files": 15,
+    "submission_sha256": "5a267f1a01369bc90abdbbead8e4cfc1031e5b4e7834badefc18f767d50e343b",
+    "native_erc": 26,
+    "pcb_drc": 0,
+    "pcb_drc_state": "passed",
+    "schematic_objects": {
+      "components": 10,
+      "wires": 15
+    },
+    "pcb_objects": {
+      "components": 9,
+      "lines": 0,
+      "vias": 0
+    },
+    "schematic_enet": {
+      "parts": 9,
+      "pins": 48,
+      "assigned_pins": 0,
+      "named_nets": []
+    },
+    "pcb_enet": {
+      "parts": 9,
+      "pins": 48,
+      "assigned_pins": 0,
+      "named_nets": []
+    },
+    "reopened_copper_films": [
+      "Gerber_TopLayer.GTL",
+      "Gerber_BottomLayer.GBL"
+    ],
+    "gerber_reopened_status": "fail",
+    "original_manufacture_status": "fail"
+  }
+}

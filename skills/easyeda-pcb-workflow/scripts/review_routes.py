@@ -14,7 +14,7 @@ import sys
 import zipfile
 
 
-def board_records(path, selector):
+def board_records(path, selector, inventory=False):
     raw = path.read_bytes()
     content = raw
     if path.suffix.lower() == ".epro2":
@@ -39,13 +39,40 @@ def board_records(path, selector):
             doc = json.loads(payload)
             current = None
             if doc["docType"] == "PCB":
-                current = {"uuid": doc["uuid"], "title": "", "records": []}
+                current = {"uuid": doc["uuid"], "title": "", "records": [], "declared_nets": set(),
+                           "designators": {}, "components": {}}
+                pad_record_has_payload = {}
                 boards.append(current)
         elif current is not None:
             if kind == "META":
                 current["title"] = json.loads(payload).get("title", "")
+            elif inventory and kind == "NET":
+                net_id = json.loads(head["id"])
+                if not isinstance(net_id, list) or len(net_id) != 2 or not isinstance(net_id[1], str):
+                    raise ValueError(f"Unrecognized native NET declaration {net_id!r}")
+                if net_id[1]:
+                    current["declared_nets"].add(net_id[1])
             elif kind in {"LAYER", "LAYER_PHYS", "LINE", "ARC", "POLY", "FILL", "VIA", "POUR"}:
                 current["records"].append((kind, head["id"], json.loads(payload)))
+            elif inventory:
+                if kind == "PAD_NET":
+                    # An empty record on its own contains no physical assignment.
+                    has_body = bool(payload.strip())
+                    if pad_record_has_payload.setdefault(head["id"], has_body) != has_body:
+                        raise ValueError(f"Conflicting empty and populated PAD_NET records at line {number}; reopen and check the current assignment")
+                    if not has_body:
+                        continue
+                obj = json.loads(payload)
+                if kind in {"ATTR", "COMPONENT"} and not isinstance(obj, dict):
+                    raise ValueError(f"Unrecognized {kind} record at line {number}")
+                if kind == "ATTR" and obj.get("key") == "Designator":
+                    parent_id = obj.get("parentId")
+                    if parent_id:
+                        current["designators"].setdefault(parent_id, set()).add(obj.get("value"))
+                elif kind == "COMPONENT":
+                    current["components"][head["id"]] = obj
+                if isinstance(obj, dict) and (obj.get("netName") or obj.get("padNet")):
+                    current["records"].append((kind, head["id"], obj))
     matches = [b for b in boards if selector is None or selector in (b["uuid"], b["title"])]
     if len(matches) != 1:
         raise ValueError("Select one PCB by --pcb UUID or exact title. Available: " +
@@ -59,6 +86,94 @@ def point_mm(body, end):
         raise ValueError("Non-finite native coordinate")
     # 1 nm coordinates stabilize shared endpoints across serialization.
     return round(x, 6), round(y, 6)
+
+
+def route_inventory(board, requested):
+    """Inventory explicit segments and vias. No endpoint, reference-plane or timing inference."""
+    records = board["records"]
+    copper = {}
+    stack_order = {}
+    for kind, oid, obj in records:
+        if kind == "LAYER" and obj.get("use") and obj.get("layerType") in {"TOP", "BOTTOM", "SIGNAL", "PLANE"}:
+            layer_id = int(json.loads(oid)[1])
+            copper[layer_id] = obj.get("layerName") or obj["layerType"]
+        elif kind == "LAYER_PHYS" and str(obj.get("material", "")).lower() == "copper":
+            layer_id = int(json.loads(oid)[1])
+            copper.setdefault(layer_id, "")
+            stack_order[layer_id] = obj.get("zIndex")
+    if not copper:
+        raise ValueError("No copper layer definitions found")
+
+    order = {}
+    if (set(copper) == set(stack_order)
+            and all(type(z) in (int, float) and math.isfinite(z) for z in stack_order.values())
+            and len(set(stack_order.values())) == len(stack_order)):
+        ordered_ids = sorted(copper, key=stack_order.__getitem__)
+        for pos, layer in enumerate(ordered_ids, 1):
+            order[layer] = pos
+
+    result = {}
+    for net in dict.fromkeys(requested):
+        per_layer = {}
+        all_vias = []
+        pads = []
+        incomplete = []
+        found = net in board["declared_nets"]
+        for kind, oid, obj in records:
+            if (obj.get("padNet") if kind == "PAD_NET" else obj.get("netName")) != net:
+                continue
+            found = True
+            layer = obj.get("layerId")
+            if kind == "PAD_NET":
+                key = json.loads(oid)
+                if not isinstance(key, list) or len(key) < 3 or key[:1] != ["PAD_NET"]:
+                    raise ValueError(f"Unexpected PAD_NET key {oid}")
+                component_id, pad_number = key[1:3]
+                component = board["components"].get(component_id)
+                refs = board["designators"].get(component_id, set())
+                if component and not refs and component.get("attrs", {}).get("Designator"):
+                    refs = {component["attrs"]["Designator"]}
+                valid_ref = (len(refs) == 1 and next(iter(refs), None) and component is not None)
+                ref = next(iter(refs)) if valid_ref else None
+                if board["components"].get(key[1], {}).get("pinSwap"):
+                    incomplete.append(dict(kind="pin_swap_mapping", id=oid, layer_id=None))
+                if not valid_ref or pad_number is None or not str(pad_number).strip():
+                    incomplete.append(dict(kind="unresolved_pin", id=oid, layer_id=None))
+                pads.append(dict(ref=ref, pin=str(pad_number), component=component_id,
+                                 native_record=oid))
+            elif kind == "VIA":
+                via = dict(id=oid, xy_mm=point_mm(obj, "center"), via_type=obj.get("viaType"))
+                for attr in ("startLayerId", "endLayerId", "beginLayerId"):
+                    if attr in obj:
+                        via[attr] = obj[attr]
+                all_vias.append(via)
+            elif kind == "LINE" and layer in copper:
+                start, end = point_mm(obj, "start"), point_mm(obj, "end")
+                width = float(obj["width"]) * .0254
+                if not math.isfinite(width) or width <= 0:
+                    raise ValueError(f"Invalid native track width for {net}, {oid}")
+                item = per_layer.setdefault(layer, dict(
+                    layer_id=layer, native_layer_name=copper[layer], stack_position=order.get(layer),
+                    straight_length_mm=0.0, straight_segments=[]))
+                if start == end:
+                    incomplete.append(dict(kind="zero_length_segment", id=oid, layer_id=layer))
+                item["straight_length_mm"] += math.dist(start, end)
+                item["straight_segments"].append(dict(
+                    id=oid, start_mm=start, end_mm=end, width_mm=round(width, 6)))
+            else:
+                # Arcs, pours, custom conductive geometry, and unknown layer IDs need CAM review.
+                incomplete.append(dict(kind=kind, id=oid, layer_id=layer))
+
+        for item in per_layer.values():
+            item["straight_length_mm"] = round(item["straight_length_mm"], 6)
+            item["segment_count"] = len(item["straight_segments"])
+        status = "inspected" if order and per_layer and pads and not incomplete else "review"
+        result[net] = dict(status=status, known_net=found, pad_net_records=len(pads), pins=pads,
+                           layers=list(per_layer.values()), vias=all_vias, unmeasured_objects=incomplete)
+    status = "inspected" if all(v["status"] == "inspected" for v in result.values()) else "review"
+    return dict(status=status, nets=result, native_copper_stack=[
+        dict(layer_id=layer, native_layer_name=copper[layer], stack_position=order.get(layer))
+        for layer in sorted(copper, key=lambda i: order.get(i, i))])
 
 
 def scan(board, short_mm):
@@ -155,15 +270,29 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("project", type=Path)
     cli.add_argument("--pcb", help="Exact PCB document UUID or title in a multi-board project")
-    cli.add_argument("--short-mm", type=float, help="Additionally list other bends below this shorter-leg length in mm")
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--short-mm", type=float, help="Additionally list bends below this shorter-leg length in mm")
+    modes.add_argument("--inventory-net", action="append", metavar="NET", help=(
+        "Report every named net's native straight tracks and vias per layer (repeatable). "
+        "This mode inventories geometry; it does not check connectivity or reference planes."))
     args = cli.parse_args()
     try:
         if args.short_mm is not None and (not math.isfinite(args.short_mm) or args.short_mm <= 0):
             raise ValueError("--short-mm must be a positive finite distance")
-        board, digest = board_records(args.project, args.pcb)
-        report = scan(board, args.short_mm)
+        inventory = bool(args.inventory_net)
+        board, digest = board_records(args.project, args.pcb, inventory=inventory)
+        if inventory:
+            if not all(net.strip() for net in args.inventory_net):
+                raise ValueError("--inventory-net needs an exact, nonempty network name")
+            report = route_inventory(board, args.inventory_net)
+            report["pcb"] = board["title"]
+            report["uuid"] = board["uuid"]
+            report["scope"] = ("Native straight-track centerline lengths only. Match branches and layer transitions "
+                               "to the final copper and drill data. Vias and filled copper are not measured lengths.")
+        else:
+            report = scan(board, args.short_mm)
         report["input_sha256"] = digest
-    except (ImportError, OSError, ValueError, KeyError, TypeError, IndexError, zipfile.BadZipFile) as exc:
+    except (ImportError, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, zipfile.BadZipFile) as exc:
         report = dict(status="review", error=str(exc))
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["status"] == "inspected" else 2

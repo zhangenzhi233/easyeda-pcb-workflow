@@ -1,0 +1,83 @@
+{
+  "editor": "EasyEDA Pro 4.1.93",
+  "date": "2026-12-01",
+  "units": "mm",
+  "checks": {
+    "draft": {
+      "exchange_sha256": "8b11493f5cbc95d5100cbe35b4f521c940ebef4e1855510a4fb399e45275990b",
+      "gerber_file": "draft-shorted-gerber.zip",
+      "gerber_sha256": "fcaa9d6bf53cc050ca899da74542b3cc77bc96ae9bd3c9ab6b8831bbd61db9c1",
+      "schematic_erc": 0,
+      "pcb_drc": {
+        "state": "failed",
+        "totalCount": 26,
+        "failedItems": 0
+      },
+      "drc_by_type": {
+        "Safe Spacing": 26
+      },
+      "assigned_pins": 18,
+      "net_count": 9,
+      "independent_pin_checks": 18,
+      "outline_mm": [
+        50.0,
+        32.0
+      ],
+      "mounting_holes": [],
+      "plated_pad_centers_checked": 18,
+      "pad_geometry_mismatches": [],
+      "copper_status": "review",
+      "opens": {},
+      "shorted_net_groups": [
+        [
+          "C3V3",
+          "C_RET",
+          "C_SCL",
+          "C_SDA",
+          "M_A",
+          "M_B"
+        ],
+        [
+          "S5V",
+          "S_PWM",
+          "S_RET"
+        ]
+      ],
+      "copper_strokes_by_width_mm": {
+        "0.5": 32
+      },
+      "top_silk_to_mask_clearance_mm": 0.25061
+    },
+    "final": {
+      "exchange_sha256": "526b4d2ad12c165d5fdd50fdfbe7d0d7d98d09c90a97fd37d4b464b66cf27974",
+      "gerber_file": "final-gerber.zip",
+      "gerber_sha256": "c54fd8ebc18e31a9342e7aa5ee3b23f357ff2b24e5c405a41ec288aee4ba1c65",
+      "schematic_erc": 0,
+      "pcb_drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0
+      },
+      "drc_by_type": {},
+      "assigned_pins": 18,
+      "net_count": 9,
+      "independent_pin_checks": 18,
+      "outline_mm": [
+        50.0,
+        32.0
+      ],
+      "mounting_holes": [],
+      "plated_pad_centers_checked": 18,
+      "pad_geometry_mismatches": [],
+      "copper_status": "clear",
+      "opens": {},
+      "shorted_net_groups": [],
+      "copper_strokes_by_width_mm": {
+        "0.5": 79
+      },
+      "top_silk_to_mask_clearance_mm": 0.25061,
+      "min_distinct_net_clearance_mm": 0.4,
+      "vias": 0
+    }
+  }
+}

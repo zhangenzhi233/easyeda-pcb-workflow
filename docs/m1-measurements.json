@@ -1,0 +1,44 @@
+{
+  "units": "mm",
+  "method": "Digital measurements of the installed assembly",
+  "boards": {
+    "main": {
+      "project": "TC264D-主控-R2.9-3D校正",
+      "editor": "EasyEDA Pro 4.1.93",
+      "opened_from_native_documents_of_final_archive": true,
+      "native_drc": 0,
+      "schematic_pins": 398,
+      "copper_opens": [],
+      "copper_shorts": [],
+      "original_to_new_netlists_match": true,
+      "sha256": "6c79ff37f723430adcdc28ae1f757094e6371f3d1a81b8e30509d834430d5db7",
+      "manufacturing_archive_sha256": "2766c47096860d799c219bf85a479226af11695af79696a580f080142a0f97b5"
+    },
+    "drive": {
+      "project": "TC264D-驱动-R8.6-3D校正",
+      "editor": "EasyEDA Pro 4.1.93",
+      "opened_from_native_documents_of_final_archive": true,
+      "native_drc": 0,
+      "schematic_pins": 219,
+      "copper_opens": [],
+      "copper_shorts": [],
+      "original_to_new_netlists_match": true,
+      "sha256": "d080b257e8d2e71d79591a430f1ea1bddcfee935f4bcd2e121cc3dbeae8b1078",
+      "manufacturing_archive_sha256": "6acc5b776163c15476b2cff0ef9f85f892d3ecb5a015e3e31c2557c948f00cd0"
+    }
+  },
+  "connections": {
+    "main_power_U3": {
+      "previous_gap_mm": 0.445,
+      "current_gap_mm": 0.725142
+    },
+    "drive_power_Q6": {
+      "previous_gap_mm": 0.376,
+      "current_gap_mm": 1.33986
+    },
+    "drive_bus_Q7": {
+      "previous_gap_mm": 0.776,
+      "current_gap_mm": 1.359992
+    }
+  }
+}
