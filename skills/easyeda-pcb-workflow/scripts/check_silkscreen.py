@@ -32,9 +32,31 @@ def render_film(text):
     from gerbonara import GerberFile, graphic_primitives
     from gerbonara.utils import MM
     from shapely import make_valid, union_all
-    from shapely.geometry import Polygon
+    from shapely.geometry import LineString, Point, Polygon
 
     def polygon(primitive):
+        if isinstance(primitive, graphic_primitives.Arc):
+            # A circular stroke as wide as its diameter has a zero-radius
+            # inner contour. Construct it from its real centreline and round
+            # ends instead of asking the arc polygonizer to divide by zero.
+            r = math.hypot(primitive.x1-primitive.cx,primitive.y1-primitive.cy)
+            half = primitive.width / 2
+            if half > 0 and r <= half + 1e-9:
+                tol = .00005
+                step = lambda radius: 2 * math.acos(1 - min(tol/radius,1))
+                quad = max(8, math.ceil(math.pi / (2*step(half))))
+                if r == 0:
+                    if (primitive.x1,primitive.y1)!=(primitive.x2,primitive.y2):
+                        raise ValueError("Arc centreline radius is inconsistent")
+                    return Point(primitive.cx,primitive.cy).buffer(half,quad_segs=quad)
+                start=math.atan2(primitive.y1-primitive.cy,primitive.x1-primitive.cx)
+                end=math.atan2(primitive.y2-primitive.cy,primitive.x2-primitive.cx)
+                sign=-1 if primitive.clockwise else 1
+                sweep=(sign*(end-start))%(2*math.pi) or 2*math.pi
+                pieces=max(2,math.ceil(sweep/step(r)))
+                points=[(primitive.cx+r*math.cos(start+sign*sweep*i/pieces),
+                         primitive.cy+r*math.sin(start+sign*sweep*i/pieces)) for i in range(pieces+1)]
+                return LineString(points).buffer(half,quad_segs=quad)
         arcs = primitive if isinstance(primitive, graphic_primitives.ArcPoly) else primitive.to_arc_poly()
         outline = arcs.approximate_arcs(max_error=0.0001).outline
         return make_valid(Polygon(outline))

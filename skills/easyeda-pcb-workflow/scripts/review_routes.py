@@ -42,6 +42,7 @@ def board_records(path, selector, inventory=False):
                 current = {"uuid": doc["uuid"], "title": "", "records": [], "declared_nets": set(),
                            "designators": {}, "components": {}}
                 pad_record_has_payload = {}
+                geometric_record_has_payload = {}
                 boards.append(current)
         elif current is not None:
             if kind == "META":
@@ -53,6 +54,13 @@ def board_records(path, selector, inventory=False):
                 if net_id[1]:
                     current["declared_nets"].add(net_id[1])
             elif kind in {"LAYER", "LAYER_PHYS", "LINE", "ARC", "POLY", "FILL", "VIA", "POUR"}:
+                if kind in {"LINE","ARC","POLY","FILL","VIA","POUR"}:
+                    key = (kind, head["id"])
+                    has_body = bool(payload.strip())
+                    if geometric_record_has_payload.setdefault(key, has_body) != has_body:
+                        raise ValueError(f"Both retired and populated records exist for {key} at line {number}; compare the reopened design and CAM")
+                    if not has_body:
+                        continue
                 current["records"].append((kind, head["id"], json.loads(payload)))
             elif inventory:
                 # EasyEDA may emit an empty rule-selector record in a saved board.
