@@ -1,0 +1,222 @@
+{
+  "version": "2.0.0",
+  "projectId": "e9c916555b3b3bab5f4757297c395cebb33e4250b36184ea3b44af50ea9a4dc9",
+  "components": {
+    "e9e1637ead7a5e88896013a4bcba3f4c": {
+      "props": {
+        "Footprint": "e99ea565543853cfb2332bb6333da75f",
+        "Designator": "J1",
+        "Name": "MDI_TOP",
+        "Add into BOM": "yes",
+        "Unique ID": "e9e1637ead7a5e88896013a4bcba3f4c",
+        "FootprintName": "J_TOP",
+        "Channel ID": "$1I1",
+        "Value": "MDI_TOP",
+        "DeviceName": "J_TOP_MDI_TOP_",
+        "Device": "4b7f53f887245d71b275610a22650a92",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "REF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "TXP_A",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "TXN_A",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "RXP_A",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "RXN_A",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "REF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "b57e1b16551f55208c14b42c7caf3563": {
+      "props": {
+        "Footprint": "64c037ddce185cdfa973ce9dc5c7b212",
+        "Designator": "J2",
+        "Name": "MDI_BOTTOM",
+        "Add into BOM": "yes",
+        "Unique ID": "b57e1b16551f55208c14b42c7caf3563",
+        "FootprintName": "J_BOTTOM",
+        "Channel ID": "$1I2",
+        "Value": "MDI_BOTTOM",
+        "DeviceName": "J_BOTTOM_MDI_BOTTOM_",
+        "Device": "34cb46ef7b8d52a1acdd2ceba78769e1",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "REF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "RXP_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "RXN_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "TXP_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "TXN_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "REF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.127,
+            "max": 2.54
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.20299934,
+            "max": 2.54
+          }
+        }
+      }
+    },
+    "netRule": {
+      "REF": {
+        "net": "REF",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RXN_A": {
+        "net": "RXN_A",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RXN_B": {
+        "net": "RXN_B",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RXP_A": {
+        "net": "RXP_A",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RXP_B": {
+        "net": "RXP_B",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "TXN_A": {
+        "net": "TXN_A",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "TXN_B": {
+        "net": "TXN_B",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "TXP_A": {
+        "net": "TXP_A",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "TXP_B": {
+        "net": "TXP_B",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "netClass": {},
+  "equalLengthNetGroup": {},
+  "differentialPair": {},
+  "differentialPairGroups": {}
+}

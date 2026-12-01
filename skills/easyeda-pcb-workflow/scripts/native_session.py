@@ -6,6 +6,7 @@ Set EASYEDA_CLI if the executable is not on PATH.
 import argparse
 import base64
 from collections import Counter
+import csv
 import hashlib
 import json
 import os
@@ -161,7 +162,7 @@ def checked_exports(path,sheet,pcb,directory,drawings=False):
     return record
 
 
-def audit_exports(directory, drawings=False):
+def audit_exports(directory, drawings=False, group_path=None):
     """Check stored native evidence without opening a session or modifying the board."""
     names = ('schematic.enet', 'pcb.enet', 'schematic-erc.json', 'pcb-drc.json', 'gerber.zip', 'native-receipt.json')
     if drawings:
@@ -193,8 +194,8 @@ def audit_exports(directory, drawings=False):
         if any(type(summary[key]) is not int or summary[key] < 0 for key in ('totalCount','failedItems')):
             raise ValueError('Unreadable native DRC counts')
         try:
-            nets = compare(directory / 'schematic.enet', directory / 'pcb.enet')
-        except ValueError as error:
+            nets = compare(directory / 'schematic.enet', directory / 'pcb.enet', group_path=group_path)
+        except (ValueError, csv.Error) as error:
             nets = {'status': 'review', 'reason': str(error)}
         result = {'erc_entries':len(erc), 'pcb_drc':summary, 'net_comparison':nets,
                   'scope':'Selected native pages, ERC, DRC and ENET. Check circuit function and actual CAM separately.'}
@@ -222,11 +223,12 @@ def main():
     check=sub.add_parser('audit',help='Check an existing export directory offline and report missing evidence or native findings')
     check.add_argument('directory',type=Path)
     check.add_argument('--drawings',action='store_true',help='Require both native PDF files and match them to the export receipt')
+    check.add_argument('--groups',type=Path,help='Check both ENET exports against an independent ref,pin,group CSV')
     exp=sub.add_parser('export',help='Reopen a native project and collect independent ENET, checks and Gerber');exp.add_argument('project',type=Path);exp.add_argument('sheet_uuid');exp.add_argument('pcb_uuid');exp.add_argument('output',type=Path)
     exp.add_argument('--drawings',action='store_true',help='Also export the selected schematic and board as native PDF drawings')
     args=parser.parse_args()
     if args.task=='audit':
-        result, status = audit_exports(args.directory,args.drawings)
+        result, status = audit_exports(args.directory,args.drawings,args.groups)
         print(json.dumps(result,ensure_ascii=True,indent=2))
         return status
     if args.task=='init': result=open_project(create_project(args.empty_directory))

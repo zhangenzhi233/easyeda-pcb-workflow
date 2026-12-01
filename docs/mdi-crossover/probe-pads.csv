@@ -1,0 +1,13 @@
+ref,pin,side,x_mm,y_mm,diameter_mm
+J1,1,top,5,9,1.2
+J1,2,top,5,11,1.2
+J1,3,top,5,13,1.2
+J1,4,top,5,17,1.2
+J1,5,top,5,19,1.2
+J1,6,top,5,21,1.2
+J2,1,bottom,49,9,1.2
+J2,2,bottom,49,11,1.2
+J2,3,bottom,49,13,1.2
+J2,4,bottom,49,17,1.2
+J2,5,bottom,49,19,1.2
+J2,6,bottom,49,21,1.2

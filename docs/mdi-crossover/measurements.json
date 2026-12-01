@@ -1,0 +1,392 @@
+{
+  "case": "Four-layer two-sided 100BASE-TX MDI crossover probe fixture",
+  "date": "2026-12-01",
+  "outcome": "failed_first_submission",
+  "trial_count": 1,
+  "designer": {
+    "start_utc": "2026-12-01T03:16:25.699Z",
+    "end_utc": "2026-12-01T03:20:54.769Z",
+    "model": "gpt-5.6-luna",
+    "usage_reports": 26,
+    "tool_requests": 25,
+    "token_delta": {
+      "input_tokens": 1572654,
+      "cached_input_tokens": 1483776,
+      "output_tokens": 7865,
+      "reasoning_output_tokens": 1840,
+      "uncached_input_tokens": 88878
+    },
+    "last_usage_utc": "2026-12-01T03:20:54.693Z",
+    "wall_seconds": 269.1
+  },
+  "reasoning_effort": "low",
+  "usage_scope": "One isolated designer turn. Excludes reviewer and tools development. No billing amount measured.",
+  "skill_at_start": {
+    "commit": "6d4b5b8f8b85df3da58792d8c92834f5ccaaa173",
+    "package_sha256": "ce8e68b59f919189e81bd6b8680f3b5a1152a99a01dad94fca64e5adb578ce78",
+    "files": 26
+  },
+  "frozen_requirements_sha256": "e836e8f8a694a3ad3e2fbf22724fd3461d05cfed1f11be3b1503adaf9db63962",
+  "frozen_rubric_sha256": "82507f0e0a87051ec0a34af48c25e9aca8b0bf3b9df34549f71b8d675a413da1",
+  "original_submission_zip_sha256": "092bf284c08a23658b587363c513011425179f397d5ab322bbc3bbf637a57760",
+  "original_epro2_sha256": "9f071ee9d2a2997afa1347f314f6319bf12f166f2cc2a1f6cdc2648ac1622e0c",
+  "independent_enet_sha256": [
+    "80965eb30d84441c45e38e28c617b5491785e7429609ca1adbabd6d244a0a94f",
+    "a5431997953481e174f7ee848566c848488233007e19e01bd6afb722cfe77dc5"
+  ],
+  "independent_gerber_zip_sha256": "bafec7784a08b8e35ea33ddf4a7599a858f6e2859e7c7476742784a516f3ddde",
+  "native_eda_version": "4.1.93",
+  "erc_warning_types": {
+    "SHOWDANDLING": 8
+  },
+  "drc_count": 64,
+  "drc_types": {
+    "Safe Spacing": 56,
+    "No Connection": 8
+  },
+  "nets": {
+    "schematic": 9,
+    "pcb": 9,
+    "expected_groups": 5,
+    "schematic_assigned_pin_count": 12,
+    "pcb_assigned_pin_count": 12,
+    "findings_by_kind_and_side": {
+      "schematic:split_connection_group": 4,
+      "pcb:split_connection_group": 4
+    }
+  },
+  "manufacturing": {
+    "outline_mm": [
+      54.0,
+      30.0
+    ],
+    "copper_films": [
+      "Gerber_TopLayer.GTL",
+      "Gerber_BottomLayer.GBL"
+    ],
+    "artwork_area_mm2": {
+      "1": 45.56162,
+      "4": 32.77773
+    },
+    "reference_inner_copper_layers": 0,
+    "open_signal_groups": [
+      "A+",
+      "A-",
+      "B+",
+      "B-"
+    ],
+    "shorted_nets_at_native_pads": [
+      [
+        "REF",
+        "RXN_A",
+        "RXP_A",
+        "TXN_A",
+        "TXP_A"
+      ]
+    ],
+    "pads": {
+      "top": [
+        {
+          "ref": "J1",
+          "pin": "1",
+          "expected_center_mm": [
+            5.0,
+            9.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            4.4,
+            9.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J1",
+          "pin": "2",
+          "expected_center_mm": [
+            5.0,
+            11.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            4.4,
+            11.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J1",
+          "pin": "3",
+          "expected_center_mm": [
+            5.0,
+            13.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            4.4,
+            13.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J1",
+          "pin": "4",
+          "expected_center_mm": [
+            5.0,
+            17.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            4.4,
+            17.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J1",
+          "pin": "5",
+          "expected_center_mm": [
+            5.0,
+            19.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            4.4,
+            19.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J1",
+          "pin": "6",
+          "expected_center_mm": [
+            5.0,
+            21.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            4.4,
+            21.0
+          ],
+          "center_error_mm": 0.6
+        }
+      ],
+      "bottom": [
+        {
+          "ref": "J2",
+          "pin": "1",
+          "expected_center_mm": [
+            49.0,
+            9.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            48.4,
+            9.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J2",
+          "pin": "2",
+          "expected_center_mm": [
+            49.0,
+            11.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            48.4,
+            11.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J2",
+          "pin": "3",
+          "expected_center_mm": [
+            49.0,
+            13.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            48.4,
+            13.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J2",
+          "pin": "4",
+          "expected_center_mm": [
+            49.0,
+            17.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            48.4,
+            17.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J2",
+          "pin": "5",
+          "expected_center_mm": [
+            49.0,
+            19.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            48.4,
+            19.0
+          ],
+          "center_error_mm": 0.6
+        },
+        {
+          "ref": "J2",
+          "pin": "6",
+          "expected_center_mm": [
+            49.0,
+            21.0
+          ],
+          "diameter_mm": 1.2,
+          "disk_covered": false,
+          "status": "fail",
+          "nearest_flash_center_mm": [
+            48.4,
+            21.0
+          ],
+          "center_error_mm": 0.6
+        }
+      ]
+    },
+    "npth": [
+      {
+        "x": 9.0,
+        "y": 4.0,
+        "diameter": 2.0,
+        "nearest_copper_from_wall_mm": 4.726294
+      },
+      {
+        "x": 45.0,
+        "y": 26.0,
+        "diameter": 2.0,
+        "nearest_copper_from_wall_mm": 4.446504
+      }
+    ],
+    "plated_count": 9,
+    "ground_vias_contacting_both_required_planes": 0,
+    "top_and_bottom_pair_via_pitch_mm": 2.0,
+    "nearest_only_labelled_ground_via_range_mm": [
+      7.28011,
+      8.062258
+    ],
+    "bottom_printed_legend": false
+  },
+  "routing": {
+    "native_segments": 32,
+    "same_net_right_angle_candidates": 0,
+    "shape_counts": {
+      "overlap": 4,
+      "acute_return": 4
+    },
+    "signal_axes_deg": [
+      0.0,
+      23.19859,
+      156.80141
+    ],
+    "on_assigned_fragments_only": {
+      "A+": {
+        "length_mm": 46.431546,
+        "paired_mm": 0.0,
+        "paired_fraction": 0.0,
+        "actual_widths_mm": [
+          0.2
+        ]
+      },
+      "B+": {
+        "length_mm": 46.431546,
+        "paired_mm": 0.0,
+        "paired_fraction": 0.0,
+        "actual_widths_mm": [
+          0.2
+        ]
+      },
+      "A-": {
+        "length_mm": 46.431546,
+        "paired_mm": 0.0,
+        "paired_fraction": 0.0,
+        "actual_widths_mm": [
+          0.2
+        ]
+      },
+      "B-": {
+        "length_mm": 46.431546,
+        "paired_mm": 0.0,
+        "paired_fraction": 0.0,
+        "actual_widths_mm": [
+          0.2
+        ]
+      }
+    },
+    "three_w_on_assigned_fragments_only": {
+      "compared": 8,
+      "minimum": {
+        "nets": [
+          "A+",
+          "B-"
+        ],
+        "layer": 1,
+        "pitch_mm": 4.0,
+        "overlap_mm": 15.0
+      },
+      "violations": []
+    },
+    "verified_complete_paths": 0,
+    "pair_skew_mm": {
+      "A": null,
+      "B": null
+    }
+  },
+  "new_checks": {
+    "cases": 20,
+    "group_check_full_cli_seconds": [
+      0.11765,
+      0.09648,
+      0.09413,
+      0.08984,
+      0.09235
+    ],
+    "median_seconds": 0.09413,
+    "existing_regression_counts": {
+      "portable": 21,
+      "harness": 11,
+      "multilayer": 9
+    }
+  },
+  "tested_in_hardware": false,
+  "impedance_measured": false,
+  "retested_with_another_model_after_skill_update": false
+}

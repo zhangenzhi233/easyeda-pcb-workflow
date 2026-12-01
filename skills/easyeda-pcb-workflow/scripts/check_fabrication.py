@@ -10,6 +10,7 @@ checks listed in the JSON report. Use together with check_silkscreen.py.
 """
 import argparse
 from collections import Counter, defaultdict
+import csv
 from dataclasses import replace
 from functools import partial
 import hashlib
@@ -169,7 +170,65 @@ def profile(text, size, tolerance):
     return row("outline", "pass" if fits else "fail", **details), polygon
 
 
-def inspect_film(role, text, polygon, required):
+def read_probe_pads(path):
+    if path is None:
+        return []
+    pads = []
+    seen = set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.DictReader(stream)
+        if rows.fieldnames != ["ref", "pin", "side", "x_mm", "y_mm", "diameter_mm"]:
+            raise ValueError("Expected probe CSV header ref,pin,side,x_mm,y_mm,diameter_mm")
+        for r in rows:
+            ref, pin, side = r["ref"], r["pin"], r["side"]
+            if None in r or not ref or not pin or side not in ("top", "bottom") or (ref, pin) in seen:
+                raise ValueError(f"Invalid or duplicate probe pad on line {rows.line_num}")
+            if any(r[k] is None for k in ("x_mm", "y_mm", "diameter_mm")):
+                raise ValueError(f"Missing dimension on probe CSV line {rows.line_num}")
+            x, y, d = (float(r[k]) for k in ("x_mm", "y_mm", "diameter_mm"))
+            if not all(map(math.isfinite, (x, y, d))) or d <= 0:
+                raise ValueError(f"Invalid dimensions on probe CSV line {rows.line_num}")
+            seen.add((ref, pin))
+            pads.append(dict(ref=ref, pin=pin, side=side, x=x, y=y, diameter=d))
+    if not pads:
+        raise ValueError("Probe pad CSV is empty")
+    return pads
+
+
+def inspect_contact_images(role, parsed, picture, polygon, pads, tolerance):
+    from gerbonara.apertures import CircleAperture
+    from gerbonara.graphic_objects import Flash
+    from gerbonara.utils import MM
+    from shapely.geometry import Point
+
+    ox, oy = polygon.bounds[:2]
+    coverage = picture.buffer(tolerance + .0001)
+    flashes = [(o.unit.convert_to(MM, o.x)-ox, o.unit.convert_to(MM, o.y)-oy,
+                o.aperture.unit.convert_to(MM, o.aperture.diameter))
+               for o in parsed.objects if isinstance(o, Flash) and o.polarity_dark
+               and isinstance(o.aperture, CircleAperture) and not o.aperture.hole_dia]
+    results = []
+    for pad in pads:
+        x, y, d = pad["x"], pad["y"], pad["diameter"]
+        disk = Point(ox+x, oy+y).buffer(d/2, quad_segs=64)
+        # Gerber curves are polygonized for the area check. The unrounded
+        # flash-center and diameter comparisons below use the specified tolerance.
+        copper_or_opening = polygon.covers(disk) and coverage.covers(disk)
+        check = dict(ref=pad["ref"], pin=pad["pin"], expected_center_mm=[x, y], diameter_mm=d,
+                     disk_covered=copper_or_opening, status="pass" if copper_or_opening else "fail")
+        if role.startswith("copper."):
+            candidates = [f for f in flashes if abs(f[2]-d) <= tolerance + 1e-9]
+            nearest = min(candidates, key=lambda f: math.dist(f[:2], (x, y)), default=None)
+            error = math.dist(nearest[:2], (x, y)) if nearest is not None else None
+            check.update(nearest_flash_center_mm=[round(v, 6) for v in nearest[:2]] if nearest else None,
+                         center_error_mm=round(error, 6) if error is not None else None)
+            if copper_or_opening and (error is None or error > tolerance + 1e-9):
+                check.update(status="review", reason="covered by artwork; a centered round pad flash was not identified")
+        results.append(check)
+    return results
+
+
+def inspect_film(role, text, polygon, required, pads=(), tolerance=.01):
     from gerbonara import GerberFile
     from check_silkscreen import render_film
 
@@ -196,6 +255,11 @@ def inspect_film(role, text, polygon, required):
         return row(role, "fail", **details, reason="no positive image area on the required film")
     if required and polygon is None:
         return row(role, "review", **details, reason="on-board image could not be established without the profile")
+    if pads and polygon is not None:
+        details["probe_pads"] = inspect_contact_images(role, parsed, picture, polygon, pads, tolerance)
+        states = {p["status"] for p in details["probe_pads"]}
+        if states != {"pass"}:
+            return row(role, "fail" if "fail" in states else "review", **details)
     return row(role, "pass", **details, artwork_required=required)
 
 
@@ -340,10 +404,11 @@ def member_groups(members, checks, manifest=None):
     return groups, drills
 
 
-def audit(path, size, layer_count, masks, silks, holes, need_plated, tolerance):
+def audit(path, size, layer_count, masks, silks, holes, need_plated, tolerance, probe_pads=()):
     from shapely.geometry import Point
 
     checks = []
+    masks = set(masks) | {p["side"] for p in probe_pads}
     required = {"outline", "copper.top", "copper.bottom",
                 *(f"copper.inner.{i}" for i in range(1, layer_count-1)),
                 *("mask."+side for side in masks), *("silk."+side for side in silks)}
@@ -386,7 +451,8 @@ def audit(path, size, layer_count, masks, silks, holes, need_plated, tolerance):
                 if polygon is not None:
                     origin = check["bounds_mm"][:2]
             else:
-                check = inspect_film(role, text, polygon, role in required)
+                pads = [p for p in probe_pads if role in ("copper."+p["side"], "mask."+p["side"])]
+                check = inspect_film(role, text, polygon, role in required, pads, tolerance)
         except ImportError:
             raise
         except Exception as exc:
@@ -412,6 +478,13 @@ def audit(path, size, layer_count, masks, silks, holes, need_plated, tolerance):
         n = board_counts.get("PTH", 0) if board_counts is not None else None
         status = "pass" if n else "review" if unknown or n is None else "fail"
         checks.append(row("required_plated", status, verified_on_board_plated_hits=n))
+    for pad in probe_pads:
+        touching = []
+        if polygon is not None:
+            center = (origin[0] + pad["x"], origin[1] + pad["y"])
+            touching = [h for h in sorted(hits) if math.dist(center, h[:2]) < (pad["diameter"]+h[2])/2]
+        status = "fail" if touching else "review" if polygon is None or unknown or not drills else "pass"
+        checks.append(row("probe_pad_no_drill", status, ref=pad["ref"], pin=pad["pin"], intersecting_drills=touching))
     for plating, x, y, dia in holes:
         request = dict(plating=plating, relative_xy_mm=[x, y], diameter_mm=dia)
         if polygon is None:
@@ -426,7 +499,7 @@ def audit(path, size, layer_count, masks, silks, holes, need_plated, tolerance):
                           nearby_verified_hits=close))
     states = {r["status"] for r in checks}
     return dict(status="fail" if "fail" in states else "review" if "review" in states else "pass",
-                scope="Gerber structure, single centerline profile, on-board film area, declared round drills and requested holes. Net connectivity, pad stacks, label readability and manufacturing rules need separate checks.",
+                scope="Gerber structure, single centerline profile, on-board film area, round drills, requested holes and any listed round probe pads. Net assignment, reverse-face exclusivity, legend readability and process rules need separate checks.",
                 **source,
                 size_and_hole_tolerance_mm=tolerance, required_copper_layers=layer_count,
                 required_mask_openings=sorted(masks), required_printed_silk=sorted(silks), checks=checks)
@@ -441,6 +514,7 @@ def main():
     ap.add_argument("--silk", nargs="+", choices=("top", "bottom"), default=[], help="sides requiring printed legend")
     ap.add_argument("--hole", action="append", nargs=4, metavar=("PTH|NPTH", "X", "Y", "DIA"), default=[])
     ap.add_argument("--require-plated", action="store_true", help="require at least one round PTH with explicit plating evidence")
+    ap.add_argument("--probe-pads", type=Path, help="Round undrilled exposed contacts, CSV ref,pin,side,x_mm,y_mm,diameter_mm in the same top view as --hole")
     ap.add_argument("--tolerance-mm", type=float, default=.01, help="absolute size, hole center distance and diameter tolerance (default 0.01 mm)")
     ap.add_argument("--out", type=Path, help="save the same UTF-8 JSON report to this file")
     args = ap.parse_args()
@@ -450,10 +524,11 @@ def main():
             or not math.isfinite(args.tolerance_mm) or args.tolerance_mm < 0
             or any(p not in ("PTH", "NPTH") or not all(map(math.isfinite, (x, y, d))) or d <= 0 for p, x, y, d in holes)):
             raise ValueError("invalid board size, layer count, hole or tolerance")
-        result = audit(args.source, args.size_mm, args.copper_layers, args.mask, args.silk, holes, args.require_plated, args.tolerance_mm)
+        result = audit(args.source, args.size_mm, args.copper_layers, args.mask, args.silk, holes, args.require_plated, args.tolerance_mm,
+                       read_probe_pads(args.probe_pads))
     except zipfile.BadZipFile as exc:
         result = dict(status="fail", check="archive_integrity", reason=str(exc))
-    except (OSError, ImportError, ValueError, RuntimeError, NotImplementedError) as exc:
+    except (OSError, ImportError, ValueError, RuntimeError, NotImplementedError, csv.Error) as exc:
         result = dict(status="review", reason=f"{type(exc).__name__}: {exc}")
     output = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:

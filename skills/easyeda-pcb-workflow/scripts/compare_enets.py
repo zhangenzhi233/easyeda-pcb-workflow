@@ -86,31 +86,59 @@ def read_enet(path, schematic):
     return Export(pins, footprints, role, data.get("projectId"), hashlib.sha256(raw).hexdigest(), sorted(skipped))
 
 
-def read_expectations(path):
+def read_pin_table(path, column):
     if not path:
         return {}
     entries = {}
     with path.open(encoding="utf-8-sig", newline="") as source:
         rows = csv.DictReader(source)
-        if rows.fieldnames != ["ref", "pin", "net"]:
-            raise InputError("Expected CSV header ref,pin,net")
+        if rows.fieldnames != ["ref", "pin", column]:
+            raise InputError(f"Expected CSV header ref,pin,{column}")
         for row in rows:
             if None in row:
                 raise InputError(f"Too many fields on CSV line {rows.line_num}")
-            ref, pin, net = (required_str(row.get(k), f"CSV {k} on line {rows.line_num}") for k in rows.fieldnames)
+            ref, pin, value = (required_str(row.get(k), f"CSV {k} on line {rows.line_num}") for k in rows.fieldnames)
             if (ref, pin) in entries:
                 raise InputError(f"Repeated expectation for {ref}.{pin}")
-            entries[ref, pin] = "" if net == "@NC" else net
+            if column == "group" and (value == "@NC" or value != value.strip()):
+                raise InputError(f"Invalid connection group on CSV line {rows.line_num}")
+            entries[ref, pin] = "" if column == "net" and value == "@NC" else value
     if not entries:
         raise InputError("Expected-pin CSV is empty")
+    if column == "group":
+        for name, count in Counter(entries.values()).items():
+            if count < 2:
+                raise InputError(f"Connection group {name} needs at least two different physical pins")
     return entries
 
 
-def compare(sch, pcb, expectation_path=None):
+def read_expectations(path):
+    return read_pin_table(path, "net")
+
+
+def check_groups(groups, pins, side, add):
+    members, labels = {}, {}
+    for (ref, pin), group in groups.items():
+        net = pins.get((ref, pin))
+        if not net:
+            add("difference", "group_pin_missing_or_unassigned", side=side, group=group, ref=ref, pin=pin)
+            continue
+        members.setdefault(group, {}).setdefault(net, []).append([ref, pin])
+        labels.setdefault(net, set()).add(group)
+    for group, by_net in members.items():
+        if len(by_net) > 1:
+            add("difference", "split_connection_group", side=side, group=group, actual_nets=by_net)
+    for net, names in labels.items():
+        if len(names) > 1:
+            add("difference", "joined_connection_groups", side=side, net=net, groups=sorted(names))
+
+
+def compare(sch, pcb, expectation_path=None, group_path=None):
     left = read_enet(sch, schematic=True)
     right = read_enet(pcb, schematic=False)
     a, b = left.pins, right.pins
     expected = read_expectations(expectation_path)
+    groups = read_pin_table(group_path, "group")
     findings = []
 
     def add(level, kind, **details):
@@ -119,6 +147,8 @@ def compare(sch, pcb, expectation_path=None):
     if left.digest == right.digest:
         add("review", "identical_source_bytes", action="Confirm independent schematic and PCB exports")
     for required_side, export in (("schematic", left), ("pcb", right)):
+        if groups:
+            check_groups(groups, export.pins, required_side, add)
         if export.source_hint not in (required_side, "unidentified"):
             add("review", "unexpected_export_side", expected=required_side, observed_hint=export.source_hint)
     if not left.project_id or not right.project_id:
@@ -147,7 +177,8 @@ def compare(sch, pcb, expectation_path=None):
     return dict(status=status, schematic_sha256=left.digest, pcb_sha256=right.digest,
                 schematic_components_skipped=left.skipped, schematic_pins=len(a), pcb_pins=len(b),
                 schematic_nets=len(set(a.values()) - {""}), pcb_nets=len(set(b.values()) - {""}),
-                independent_pin_expectations=len(expected), findings=findings)
+                independent_pin_expectations=len(expected), connection_group_pins=len(groups),
+                connection_groups=len(set(groups.values())), findings=findings)
 
 
 def main():
@@ -155,9 +186,10 @@ def main():
     cli.add_argument("schematic", type=Path)
     cli.add_argument("pcb", type=Path)
     cli.add_argument("--expect", type=Path, help="Independent pin table CSV ref,pin,net; @NC confirms an empty pin")
+    cli.add_argument("--groups", type=Path, help="Required connected and mutually distinct pin groups, CSV ref,pin,group; group names are independent of CAD net names")
     args = cli.parse_args()
     try:
-        report = compare(args.schematic, args.pcb, args.expect)
+        report = compare(args.schematic, args.pcb, args.expect, args.groups)
     except (ValueError, OSError, csv.Error) as error:
         report = dict(status="review", error=str(error))
     print(json.dumps(report, ensure_ascii=False, indent=2))

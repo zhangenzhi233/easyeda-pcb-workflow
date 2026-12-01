@@ -1,8 +1,8 @@
 # 嘉立创 EDA 专业版 PCB 绘制与验收
 
-一份给 Codex 使用的中文 PCB 设计 Skill。它把整机尺寸、接口针序和线束要求带进原理图与布局，再用嘉立创专业版复开工程，逐针核对网表，沿制板用的实际铜层检查导通。仓库有四份可编辑工程，以及能重跑的滑台检具案例。
+一份给 Codex 使用的中文 PCB 设计 Skill。它把整机尺寸、接口针序和线束要求带进原理图与布局，再用嘉立创专业版复开工程，逐针核对网表，沿制板用的实际铜层检查导通。下面展示四份可编辑设计。盲测记录另附差分转接板的失败首稿，供复现和排错。
 
-[下载 Skill ZIP](dist/easyeda-pcb-workflow.zip) · [查看 Skill](skills/easyeda-pcb-workflow/SKILL.md) · [跟做一块双层板](examples/sliding-fixture/README.md) · [四层与六层盲测记录](docs/blind-tests.md)
+[下载 Skill ZIP](dist/easyeda-pcb-workflow.zip) · [查看 Skill](skills/easyeda-pcb-workflow/SKILL.md) · [跟做一块双层板](examples/sliding-fixture/README.md) · [四层与六层盲测记录](docs/blind-tests.md) · [最新差分首稿的实铜与八条验收结果](docs/mdi-crossover/README.md)
 
 ## 两块板怎样装进一辆车
 
