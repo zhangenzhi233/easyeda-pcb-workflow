@@ -39,7 +39,7 @@
 
 ## 安装与使用
 
-下载并解压 [Skill ZIP](dist/easyeda-pcb-workflow.zip)，把里面的 `easyeda-pcb-workflow` 文件夹放入用户目录下的 `.codex/skills/`，再打开新的 Codex 会话。单个项目使用时，也可放入项目的 `.agents/skills/`。安装包共 28 个文件，含 14 个 Python 工具。
+下载并解压 [Skill ZIP](dist/easyeda-pcb-workflow.zip)，把里面的 `easyeda-pcb-workflow` 文件夹放入用户目录下的 `.codex/skills/`，再打开新的 Codex 会话。单个项目使用时，也可放入项目的 `.agents/skills/`。安装包共 29 个文件，含 15 个 Python 工具。
 
 > 用 $easyeda-pcb-workflow 按相机的最高、最低位置和舵机转向极限选线，确定连接器板位和出线方向。画完后复开工程，用独立针表和 Gerber 检查每根线，留下可复查的结果。
 

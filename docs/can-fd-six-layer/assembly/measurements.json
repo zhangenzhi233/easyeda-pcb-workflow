@@ -1,0 +1,390 @@
+{
+  "model": "TCAN1042VDRQ1 six-layer CAN FD board",
+  "source_sha256": "2fcab19fb3fbfbd4b85e81530b4f427a0e857314149bba2296a1031e29712268",
+  "corrected_editable_sha256": "ad9e07c2770c7073fa474a1dd9845e36a38cad1eb695b3dcb5737b9ca11e15ec",
+  "editor": "EasyEDA Pro 4.1.93",
+  "parts": {
+    "C1": {
+      "supplier_part": "C14663",
+      "assembly_class_in_project": "Basic Part",
+      "part_number": "CC0603KRX7R9BB104",
+      "original_project_footprint": "C0603",
+      "original_model": "C0603_L1.6-W0.8-H0.8",
+      "corrected_model": "C0603_L1.6-W0.8-H0.8",
+      "actual_fitted": true
+    },
+    "C2": {
+      "supplier_part": "C14663",
+      "assembly_class_in_project": "Basic Part",
+      "part_number": "CC0603KRX7R9BB104",
+      "original_project_footprint": "C0603",
+      "original_model": "C0603_L1.6-W0.8-H0.8",
+      "corrected_model": "C0603_L1.6-W0.8-H0.8",
+      "actual_fitted": true
+    },
+    "J1": {
+      "supplier_part": "C124379",
+      "assembly_class_in_project": "Extended Part",
+      "part_number": "B-2100S05P-A110",
+      "original_project_footprint": "HEADER_1X5_2P54_PTH1P00",
+      "original_model": "HDR-TH_5P-P2.54-M-LI-1X5P",
+      "corrected_model": "HDR-TH_5P-P2.54-M-LI-1X5P",
+      "actual_fitted": true
+    },
+    "J2": {
+      "supplier_part": "",
+      "assembly_class_in_project": null,
+      "part_number": "",
+      "original_project_footprint": "CONTACT_3X_D1P80_P2P50_BOTTOM",
+      "original_model": "HDR-TH_3P-P2.54-M-LI-1X3P",
+      "corrected_model": null,
+      "actual_fitted": false
+    },
+    "R1": {
+      "supplier_part": "C25804",
+      "assembly_class_in_project": "Basic Part",
+      "part_number": "0603WAF1002T5E",
+      "original_project_footprint": "R0603",
+      "original_model": "R0603",
+      "corrected_model": "R0603",
+      "actual_fitted": true
+    },
+    "R2": {
+      "supplier_part": "C114245",
+      "assembly_class_in_project": "Extended Part",
+      "part_number": "RC0805FR-07120RL",
+      "original_project_footprint": "R0805",
+      "original_model": "R0805_L2.0-W1.3-H0.6",
+      "corrected_model": "R0805_L2.0-W1.3-H0.6",
+      "actual_fitted": true
+    },
+    "U1": {
+      "supplier_part": "C485806",
+      "assembly_class_in_project": "Extended Part",
+      "part_number": "TCAN1042VDRQ1",
+      "original_project_footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "original_model": "SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27",
+      "corrected_model": "SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27",
+      "actual_fitted": true
+    }
+  },
+  "assembly_tree": {
+    "original": {
+      "status": "fail",
+      "component_instances": [
+        "C1",
+        "C2",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "U1"
+      ],
+      "missing_fitted": [],
+      "models_at_bare_positions": [
+        "J2"
+      ],
+      "unspecified_models": [],
+      "duplicate_instances": [],
+      "unconfirmed_model_children": [],
+      "scope": "Named native assembly instances only. Check lead-to-pad position and fixture volumes in geometry."
+    },
+    "fixed": {
+      "status": "pass",
+      "component_instances": [
+        "C1",
+        "C2",
+        "J1",
+        "R1",
+        "R2",
+        "U1"
+      ],
+      "missing_fitted": [],
+      "models_at_bare_positions": [],
+      "unspecified_models": [],
+      "duplicate_instances": [],
+      "unconfirmed_model_children": [],
+      "scope": "Named native assembly instances only. Check lead-to-pad position and fixture volumes in geometry."
+    }
+  },
+  "checked_model_to_real_pad_or_hole": {
+    "U1": {
+      "terminals": 8,
+      "minimum_overlap_percent": 100.0,
+      "worst_terminal_centroid_offset_mm": 0.15794
+    },
+    "J1": {
+      "terminals": 5,
+      "minimum_overlap_percent": 100.0,
+      "worst_terminal_centroid_offset_mm": 3.2e-05
+    },
+    "R1": {
+      "terminals": 2,
+      "minimum_overlap_percent": 100.0,
+      "worst_terminal_centroid_offset_mm": 0.07814
+    },
+    "R2": {
+      "terminals": 2,
+      "minimum_overlap_percent": 100.0,
+      "worst_terminal_centroid_offset_mm": 0.2
+    },
+    "C1": {
+      "terminals": 2,
+      "minimum_overlap_percent": 100.0,
+      "worst_terminal_centroid_offset_mm": 0.04296
+    },
+    "C2": {
+      "terminals": 2,
+      "minimum_overlap_percent": 100.0,
+      "worst_terminal_centroid_offset_mm": 0.04282
+    }
+  },
+  "U1_pin1": {
+    "pad_center_mm": [
+      13.40006,
+      21.155
+    ],
+    "quadrant_on_top": "upper left",
+    "marker_bbox_xy_mm": [
+      [
+        14.834,
+        20.613
+      ],
+      [
+        15.344,
+        21.129
+      ]
+    ],
+    "image_reference": "native SOIC dot and TI D top view"
+  },
+  "original_unexpected_J2": {
+    "nominal_pad_centers": [
+      [
+        54.0,
+        20.5
+      ],
+      [
+        54.0,
+        18.0
+      ],
+      [
+        54.0,
+        15.5
+      ]
+    ],
+    "native_pin_centers_at_z_minus_0_8_mm": [
+      [
+        53.99961,
+        18.00004
+      ],
+      [
+        56.53961,
+        18.00004
+      ],
+      [
+        51.45961,
+        18.00004
+      ]
+    ],
+    "bottom_face_Z_mm": -1.772,
+    "lowest_model_Z_mm": -10.272003,
+    "outward_protrusion_mm": 8.5
+  },
+  "fitted_component_min_XY_bbox_separation_mm": {
+    "mm": 1.15787,
+    "parts": [
+      "U1",
+      "C2"
+    ]
+  },
+  "J1_manufacturing_fit": {
+    "part": "B-2100S05P-A110",
+    "manufacturer_drawing": "https://datasheet.lcsc.com/datasheet/pdf/219f7e7eb5f34457895b2c164313179f.pdf?productCode=C124379",
+    "drawing_page": 1,
+    "pin_pitch_mm": 2.54,
+    "square_pin_nominal_mm": 0.64,
+    "pin_side_tolerance_mm": 0.02,
+    "square_pin_worst_diagonal_mm": 0.933381,
+    "required_nominal_finished_bore_mm": 1.0,
+    "standard_plated_through_hole_tolerance_mm": [
+      -0.08,
+      0.13
+    ],
+    "boardhouse": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "min_finished_bore_mm": 0.92,
+    "worst_diametral_margin_mm": -0.013381,
+    "scope": "Centered, square-corner envelope; process extremes may interfere even before positional tolerances. Not a physical insertion test."
+  },
+  "reference_and_copper": [
+    {
+      "signal_pin": "U1_7",
+      "signal_via_mm": [
+        32.0,
+        19.7
+      ],
+      "signal_bore_mm": 0.3,
+      "route_layers": [
+        1,
+        6
+      ],
+      "local_return_via_mm": [
+        32.0,
+        20.9
+      ],
+      "return_bore_mm": 0.3,
+      "center_distance_mm": 1.2,
+      "within_limit": true
+    },
+    {
+      "signal_pin": "U1_6",
+      "signal_via_mm": [
+        32.0,
+        18.8
+      ],
+      "signal_bore_mm": 0.3,
+      "route_layers": [
+        1,
+        6
+      ],
+      "local_return_via_mm": [
+        32.0,
+        17.6
+      ],
+      "return_bore_mm": 0.3,
+      "center_distance_mm": 1.2,
+      "within_limit": true
+    }
+  ],
+  "source_vs_corrected_films": {
+    "a": "evidence/gerber.zip",
+    "b": "final/gerber.zip",
+    "missing_in_a": [],
+    "missing_in_b": [],
+    "drills_match": true,
+    "a_count": 22,
+    "b_count": 22,
+    "films": {
+      ".G1": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".G2": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".G3": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".G4": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".GBL": {
+        "difference_area_mm2": 5.9e-06,
+        "edge_hausdorff_mm": 1e-05
+      },
+      ".GBO": {
+        "difference_area_mm2": 5.693e-05,
+        "edge_hausdorff_mm": 0.0010209
+      },
+      ".GBP": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": null
+      },
+      ".GBS": {
+        "difference_area_mm2": 1.262e-05,
+        "edge_hausdorff_mm": 1e-05
+      },
+      ".GKO": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".GTL": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".GTO": {
+        "difference_area_mm2": 9.03978445,
+        "edge_hausdorff_mm": 0.2046707
+      },
+      ".GTP": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      },
+      ".GTS": {
+        "difference_area_mm2": 0.0,
+        "edge_hausdorff_mm": 0.0
+      }
+    }
+  },
+  "netlists": {
+    "schematic": {
+      "same_physical_pins_and_nets": true,
+      "physical_pins": 24,
+      "nets": 7
+    },
+    "pcb": {
+      "same_physical_pins_and_nets": true,
+      "physical_pins": 24,
+      "nets": 7
+    }
+  },
+  "silk_to_component_pads_mm": {
+    "first": {
+      "top": 0.103561,
+      "bottom": 4.05165
+    },
+    "fixed": {
+      "top": 0.15229,
+      "bottom": 4.051651
+    },
+    "original_failing_pads_top": [
+      "C1_2",
+      "C1_1",
+      "C2_2",
+      "C2_1",
+      "R2_2",
+      "R2_1",
+      "U1_5",
+      "U1_6",
+      "U1_7",
+      "U1_8",
+      "U1_4",
+      "U1_3",
+      "U1_2",
+      "U1_1"
+    ]
+  },
+  "corrected_erc_warnings": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "07c1307a02646cc1",
+          "sheet": "54487034bd1e2a68",
+          "name": "J1($1I3)"
+        }
+      ]
+    }
+  ],
+  "corrected_drc_count": 0,
+  "tool_controls": {
+    "first_real_board_extra_header": true,
+    "fixed_real_board": true,
+    "valid": true,
+    "missing": true,
+    "unexpected": true,
+    "bare": true,
+    "duplicate": true,
+    "child_unverified": true,
+    "conflicting_contract": true,
+    "unnamed_only": true,
+    "extra_root": true
+  },
+  "not_measured": [
+    "physical fixture spring force and insertion",
+    "production board and solder joint tolerances"
+  ]
+}
