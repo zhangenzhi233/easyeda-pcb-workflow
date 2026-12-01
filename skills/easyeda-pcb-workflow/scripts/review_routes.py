@@ -55,6 +55,9 @@ def board_records(path, selector, inventory=False):
             elif kind in {"LAYER", "LAYER_PHYS", "LINE", "ARC", "POLY", "FILL", "VIA", "POUR"}:
                 current["records"].append((kind, head["id"], json.loads(payload)))
             elif inventory:
+                # EasyEDA may emit an empty rule-selector record in a saved board.
+                if kind == "RULE_SELECTOR" and not payload.strip():
+                    continue
                 if kind == "PAD_NET":
                     # An empty record on its own contains no physical assignment.
                     has_body = bool(payload.strip())
@@ -91,14 +94,19 @@ def point_mm(body, end):
 def route_inventory(board, requested):
     """Inventory explicit segments and vias. No endpoint, reference-plane or timing inference."""
     records = board["records"]
-    copper = {}
+    copper = {
+        int(json.loads(oid)[1]): (obj.get("layerName") or obj["layerType"])
+        for kind, oid, obj in records
+        if kind == "LAYER" and obj.get("use") and obj.get("layerType") in {"TOP", "BOTTOM", "SIGNAL", "PLANE"}
+    }
     stack_order = {}
     for kind, oid, obj in records:
-        if kind == "LAYER" and obj.get("use") and obj.get("layerType") in {"TOP", "BOTTOM", "SIGNAL", "PLANE"}:
-            layer_id = int(json.loads(oid)[1])
-            copper[layer_id] = obj.get("layerName") or obj["layerType"]
-        elif kind == "LAYER_PHYS" and str(obj.get("material", "")).lower() == "copper":
-            layer_id = int(json.loads(oid)[1])
+        if kind != "LAYER_PHYS":
+            continue
+        layer_id = int(json.loads(oid)[1])
+        material = obj.get("material")
+        if str(material).lower() == "copper" or (layer_id in copper and material in (None, "")):
+            # 4.1.93 saves valid typed copper layers with a null material field.
             copper.setdefault(layer_id, "")
             stack_order[layer_id] = obj.get("zIndex")
     if not copper:

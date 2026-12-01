@@ -1,0 +1,8 @@
+Designator,Quantity,Value,Manufacturer,Manufacturer part,LCSC,PCB package,Assembly
+U1,1,TCAN1042VDRQ1,Texas Instruments,TCAN1042VDRQ1,C485806,SOIC-8 D0008A,Populate
+J1,1,"1x5 vertical male 2.54 mm","Cankemeng",B-2100S05P-A110,C124379,HEADER_1X5_2P54_PTH1P00,Populate
+R1,1,10 kOhm 1% 100 mW,UNI-ROYAL,0603WAF1002T5E,C25804,R0603,Populate
+R2,1,120 Ohm 1% 125 mW,Yageo,RC0805FR-07120RL,C114245,R0805,Populate
+C1 C2,2,100 nF X7R 50 V 10%,Yageo,CC0603KRX7R9BB104,C14663,C0603,Populate
+J2,0,Bottom pogo contacts - PCB copper only,,POGO-3-BOTTOM,,3 x 1.80 mm round exposed copper,No part
+

@@ -63,7 +63,8 @@ def native_routes(project, net, pcb):
         if kind == "LAYER_PHYS":
             layer = int(json.loads(oid)[1])
             if layer in positions:
-                if str(obj.get("material", "")).lower() != "copper":
+                material = obj.get("material")
+                if material not in (None, "") and str(material).lower() != "copper":
                     raise ValueError(f"铜层 {layer} 的材料不明确")
                 finite(obj["zIndex"])
     if not table["nets"][net]["pins"]:

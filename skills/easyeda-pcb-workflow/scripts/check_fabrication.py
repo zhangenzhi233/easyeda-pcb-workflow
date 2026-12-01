@@ -70,6 +70,11 @@ def gerber_role(name, text):
             return "aux"
         return "unknown"
     path = Path(name.lower())
+    if (path.name == "gerber_documentlayer.gdl"
+            and re.search(r"^G04 Layer:\s*DocumentLayer\*\s*$", text, re.I | re.M)
+            and re.search(r"^G04 EasyEDA Pro v", text, re.I | re.M)
+            and re.search(r"^G04 Copper Areas:\s*0\*\s*$", text, re.I | re.M)):
+        return "aux"
     if path.suffix in EXTENSIONS:
         return EXTENSIONS[path.suffix]
     if match := re.fullmatch(r"\.g([1-9]\d*)", path.suffix):

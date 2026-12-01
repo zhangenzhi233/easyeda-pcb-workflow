@@ -1,6 +1,6 @@
 # 嘉立创 EDA 专业版 PCB 绘制与验收
 
-一份给 Codex 使用的中文 PCB 设计 Skill。它把整机尺寸、接口针序和线束要求带进原理图与布局，再用嘉立创专业版复开工程，逐针核对网表，沿制板用的实际铜层检查导通。下文展示四份样板。盲测记录另附差分转接板的失败首稿，以及带芯片的四层 RS-485 首稿、原厂查页过程和实铜量测。
+一份给 Codex 使用的中文 PCB 设计 Skill。它把整机尺寸、接口针序和线束要求带进原理图与布局，再用嘉立创专业版复开工程，逐针核对网表，沿制板用的实际铜层检查导通。下文展示四份样板和多轮盲测。最新一次由两名模型合作设计六层 CAN FD 端点板，公开了换层前后的回流、原厂查页、丝印间距缺陷和实际用量。[六层 CAN FD 首稿与换层放大图](docs/can-fd-six-layer/README.md)
 
 [下载 Skill ZIP](dist/easyeda-pcb-workflow.zip) · [查看 Skill](skills/easyeda-pcb-workflow/SKILL.md) · [跟做一块双层板](examples/sliding-fixture/README.md) · [四层与六层盲测记录](docs/blind-tests.md) · [四层 RS-485 首稿与原厂数据手册](docs/thvd1451-blind/README.md) · [差分探针转接板首稿](docs/mdi-crossover/README.md)
 
@@ -39,7 +39,7 @@
 
 ## 安装与使用
 
-下载并解压 [Skill ZIP](dist/easyeda-pcb-workflow.zip)，把里面的 `easyeda-pcb-workflow` 文件夹放入用户目录下的 `.codex/skills/`，再打开新的 Codex 会话。单个项目使用时，也可放入项目的 `.agents/skills/`。安装包共 27 个文件，含 13 个 Python 工具。
+下载并解压 [Skill ZIP](dist/easyeda-pcb-workflow.zip)，把里面的 `easyeda-pcb-workflow` 文件夹放入用户目录下的 `.codex/skills/`，再打开新的 Codex 会话。单个项目使用时，也可放入项目的 `.agents/skills/`。安装包共 28 个文件，含 14 个 Python 工具。
 
 > 用 $easyeda-pcb-workflow 按相机的最高、最低位置和舵机转向极限选线，确定连接器板位和出线方向。画完后复开工程，用独立针表和 Gerber 检查每根线，留下可复查的结果。
 
