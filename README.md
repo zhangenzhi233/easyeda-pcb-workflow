@@ -39,7 +39,15 @@
 
 ## 安装与使用
 
-下载并解压 [Skill ZIP](dist/easyeda-pcb-workflow.zip)，把里面的 `easyeda-pcb-workflow` 文件夹放入用户目录下的 `.codex/skills/`，再打开新的 Codex 会话。单个项目使用时，也可放入项目的 `.agents/skills/`。安装包共 30 个文件，含 16 个 Python 工具。
+任选一份 ZIP，把其中的 `easyeda-pcb-workflow` 文件夹放入用户目录的 `.codex/skills/`，再打开新的 Codex 会话。单项目也可放在 `.agents/skills/`。三个包同名，同一位置安装其中一个即可。每包 34 个文件、17 个 Python 工具，绘板和验收规则相同，只有默认分工不同。
+
+| 安装包 | 一般如何使用 |
+|---|---|
+| [自动选择](dist/easyeda-pcb-workflow.zip) | 日常使用。小改由当前 Codex 完成；有合适工作包时看 Harness 开关、通道和实时价格。 |
+| [仅 Codex](dist/easyeda-pcb-workflow-codex-only.zip) | 全程用 Codex 和本地 EDA 工具。简单板一人主画；按需要分给资料、视觉或难点复核成员。 |
+| [Codex + DeepSeek Harness](dist/easyeda-pcb-workflow-with-deepseek.zip) | 在已启用且当前允许的 Harness 上，把批量资料、普通通道或测量脚本交给 Flash；Codex 主笔合板并独立验收。Harness 关闭或不可用时继续用 Codex。 |
+
+例如，“仅用 Codex，把六层 CAN 板的 C1 移近供电脚”适合一次局部改版。“这块六层传感器板在低价时用 DeepSeek 整理原厂针表，Codex 画板并查换层回流”适合有独立资料工作的整板。用户的本次选择优先于安装包默认值。[模型与推理强度分工](skills/easyeda-pcb-workflow/references/model-allocation.md) · [Harness 派工与价格判断](skills/easyeda-pcb-workflow/references/deepseek-harness.md)
 
 > 用 $easyeda-pcb-workflow 按相机的最高、最低位置和舵机转向极限选线，确定连接器板位和出线方向。画完后复开工程，用独立针表和 Gerber 检查每根线，留下可复查的结果。
 
